@@ -1,0 +1,9 @@
+{
+  "schema": "repair-experiment/1",
+  "name": "Late and duplicate proposals",
+  "scenario": "demo",
+  "network_faults": {
+    "late_bid": true,
+    "duplicate_bid": true
+  }
+}

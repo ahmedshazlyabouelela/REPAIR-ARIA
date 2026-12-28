@@ -1,0 +1,14 @@
+{
+  "schema": "repair-experiment/1",
+  "name": "Team 1 fails during P-01",
+  "scenario": "recovery",
+  "events": [
+    {
+      "kind": "team_failure",
+      "tick": 21,
+      "team_id": "team_1",
+      "duration": 29
+    }
+  ]
+}
+

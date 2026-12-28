@@ -1,0 +1,9 @@
+Copy your files into this directory:
+  egypt-map.png      Original 1672 x 941 illustrated Egypt map
+  modabbir.jpg       Modabbir Robotics company image
+  agenticcore.jpg    AgenticCore company image
+
+If your images use different extensions, edit map_image or each company's
+image in ../config.json. Use a simple filename (letters, numbers, _ or -)
+and PNG, JPG, JPEG, or WebP. Refresh the page after adding the files.
+Use the full, uncropped map so the pins stay aligned.

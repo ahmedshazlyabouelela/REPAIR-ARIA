@@ -1,0 +1,23 @@
+{
+  "schema": "repair-experiment/1",
+  "name": "Charging pressure",
+  "scenario": "charging",
+  "charging_policy": "vcg",
+  "config": {
+    "seed": 7,
+    "max_message_delay": 2,
+    "duplicate_rate": 0.1
+  },
+  "initial_batteries": {
+    "team_1": 21,
+    "team_2": 19,
+    "team_3": 8,
+    "team_4": 3
+  },
+  "charge_priorities": {
+    "team_1": 3,
+    "team_2": 9,
+    "team_3": 4,
+    "team_4": 6
+  }
+}

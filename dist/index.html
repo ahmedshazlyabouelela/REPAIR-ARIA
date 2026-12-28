@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111313">
+  <title>REPAIR | مختبر استعادة الخدمات</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+  <link rel="stylesheet" href="challenge.css">
+  <script defer src="challenge.js"></script>
+  <link rel="stylesheet" href="arena.css">
+  <script defer src="arena.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="aria.css">
+  <script defer src="aria.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#simulation" aria-label="REPAIR">
+          <img class="brand-mark" src="logo.png" alt="REPAIR Logo">
+        <span><strong>RE<span>PAIR</span></strong><small>مختبر استعادة الخدمات</small></span>
+      </a>
+      <nav aria-label="صفحات المنصة">
+        <a href="#simulation" data-nav="simulation" aria-label="المحاكاة"><span data-icon="network"></span> المحاكاة</a>
+        <a href="#scenarios" data-nav="scenarios" aria-label="السيناريوهات"><span data-icon="flask"></span> السيناريوهات</a>
+        <a href="#lab" data-nav="lab" aria-label="مختبر الوكلاء"><span data-icon="compare"></span> مختبر الوكلاء</a>
+        <a href="#challenge" data-nav="challenge"><span data-icon="network"></span> تحدّي الوكلاء <small>16</small></a>
+        <a href="#arena" data-nav="arena" aria-label="Robot Dispatch Arena"><span data-icon="chip"></span> Dispatch Arena</a>
+        <a href="#aria" data-nav="aria" aria-label="ARIA AI Decision Center"><span class="ai-star">✦</span> ARIA AI</a>
+        <a href="#reports" data-nav="reports" aria-label="التقارير"><span data-icon="report"></span> التقارير</a>
+        <a href="#hardware" data-nav="hardware" aria-label="الهاردوير"><span data-icon="chip"></span> الهاردوير</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="course-number mono">AI314</span>
+        <span>Agent Based Systems</span>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="topbar">
+        <span class="source" id="source-badge"><i></i> <span id="source-label">جارٍ الاتصال…</span></span>
+        <div class="top-actions">
+          <button class="button quiet" id="return-live" hidden><span data-icon="undo"></span> العودة إلى Live</button>
+          <button class="button quiet" id="import-button"><span data-icon="upload"></span> استيراد JSON</button>
+          <input type="file" accept=".json,application/json" id="import-file" hidden>
+        </div>
+      </div>
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+<section class="page" id="aria-page" dir="ltr" hidden>
+<header class="ai-head"><div><div class="ai-flag">REPAIR &nbsp; / &nbsp; DECISION CENTER</div><h1 id="aria-title">ARIA</h1></div>
+<div class="ai-tools"><select id="ai-mode" aria-label="Answer engine"><option value="offline">Offline · Course index</option><option value="local">Local · Ollama</option><option value="cloud">Cloud · OpenAI</option><option value="hybrid">Hybrid · Cloud first</option></select><button id="ai-save">Save report</button><button id="ai-clear">New chat</button></div></header>
+<p id="ai-status"></p>
+<div class="ai-grid">
+<div class="ai-work">
+<form id="ai-chat">
+<textarea aria-label="Ask ARIA" rows="2" id="ai-q" placeholder="Ask about a lecture, a crew decision or an optimization problem…" maxlength="1500" required></textarea>
+<div class="ai-tools"><select id="ai-scope" aria-label="Source filter"><option value="All">All sources + tools</option><option>AI314</option><option>CS329Z</option><option>OR</option><option>REPAIR Report</option><option>Code</option></select><button type="button" id="ai-mic">Dictate</button><button id="ai-send">Ask ARIA ↗</button></div>
+</form>
+<div id="ai-progress" role="status"></div>
+<div id="ai-output" aria-live="polite"></div>
+<div id="ai-intro">
+<h2>Which team should the factory choose?</h2>
+<p>Compare the cost of each decision with the time it saves. Change the budget or a robot’s battery and check the new result.</p>
+<button class="ai-demo" data-ask="Compare the cheapest team with the fastest arrival and verify the global optimum.">Compare the two teams ↗</button>
+</div>
+</div>
+<aside class="ai-side">
+<div class="ai-block"><h3>Experiment</h3><p id="ai-context"></p>
+<button id="ai-sync">Use current Arena inputs</button><button id="ai-default">Restore defaults</button></div>
+<div class="ai-block"><h3>Try a question</h3>
+<button data-ask="Reduce the budget to 200 credits and renegotiate.">Renegotiate with 200 credits</button>
+<button data-ask="Why was M-08 excluded?">Explain M-08’s rejection</button>
+<button data-ask="What if a winner loses battery?">Test a battery failure</button>
+<button data-ask="Inspect current simulation">Explain this simulation step</button>
+<button data-ask="Run Recovery and explain P-01.">Trace the P-01 handoff</button>
+<button data-ask="Compare Utility and First Eligible.">Compare dispatch policies</button>
+<button data-ask="Explain BDI in REPAIR.">Connect BDI to a repair crew</button>
+<button data-ask="What is RAG?">Explain retrieval</button></div>
+<details class="ai-block" id="ai-lab"><summary>Mathematical lab</summary>
+<label>Model<select id="ai-kind"><option value="vcg">VCG charging</option><option value="game">2 × 2 payoff game</option><option value="transport">Transportation</option><option value="binary">Binary program</option><option value="lp">Linear program</option><option value="integer">Integer program</option></select></label>
+<p id="ai-hint"></p><textarea aria-label="Model data" id="ai-data" rows="8"></textarea><button id="ai-calc">Solve model ↗</button></details>
+<details class="ai-block"><summary>Recent questions</summary><div id="ai-history"></div></details>
+<div class="ai-block"><h3>Source library</h3><p>AI314 · 208 pages<br>Operations Research · 95 pages<br>CS329Z · 1,491 pages<br>REPAIR · 22 pages and source code</p><a href="stanford.html" target="_blank" rel="noopener">Stanford lecture index ↗</a></div>
+</aside></div></section>
+
+      <section class="page" id="simulation-page" aria-labelledby="simulation-title">
+        <header class="page-heading">
+          <div><h1 id="simulation-title">محاكاة استعادة الخدمات</h1><p id="run-name">اختار سيناريو وتابع قرارات فرق الإصلاح على الخريطة.</p></div>
+          <button class="button quiet" id="map-fullscreen"><span data-icon="expand"></span> تكبير الخريطة</button>
+        </header>
+
+        <div class="toolbar" aria-label="التحكم في المحاكاة">
+          <label class="toolbar-field"><span>السيناريو</span>
+            <select id="scenario">
+              <option value="recovery">Recovery · تعطّل فريق</option>
+              <option value="demo">Normal · تشغيل عادي</option>
+              <option value="charging">Charging · بطاريات منخفضة</option>
+              <option value="shortage">Shortage · نقص قطع</option>
+              <option value="dependency">Dependency · اعتماد على الكهرباء</option>
+              <option value="custom" hidden>تجربة مخصّصة</option>
+            </select>
+          </label>
+          <div class="toolbar-actions">
+            <button class="button primary" id="play-button"><span data-icon="play"></span><span id="play-label">تشغيل</span></button>
+            <button class="button square" id="pause-button" title="إيقاف مؤقت" aria-label="إيقاف مؤقت"><span data-icon="pause"></span></button>
+            <button class="button square" id="step-button" title="خطوة واحدة" aria-label="خطوة واحدة"><span data-icon="step"></span></button>
+            <button class="button square" id="reset-button" title="إعادة البداية" aria-label="إعادة البداية"><span data-icon="undo"></span></button>
+          </div>
+          <label class="speed-control"><span>السرعة</span>
+            <select id="speed" aria-label="السرعة">
+              <option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option>
+            </select>
+          </label>
+          <div class="run-status"><span id="run-status">جاهز</span><strong class="mono" id="tick-count" dir="ltr">000</strong><small class="mono">STEP</small></div>
+        </div>
+
+        <div class="services" id="service-strip" aria-label="حالة الخدمات"></div>
+        <p class="thermal-state alarm" id="simulation-alarm" role="status" hidden>
+          فصل حراري نشط. الكهرباء معزولة في المحاكاة.
+        </p>
+
+        <div class="workspace">
+          <section class="panel map-panel" id="map-panel" aria-labelledby="map-title">
+            <div class="panel-heading">
+              <div><h2 id="map-title">خريطة الشبكة</h2><p id="map-note">أوزان الطرق بالـTicks</p></div>
+              <div class="toolbar-actions" id="map-controls" hidden>
+                <strong class="mono" dir="ltr" id="map-step-number">000</strong>
+                <button class="button square compact" id="map-play" title="تشغيل" aria-label="تشغيل"><span data-icon="play"></span></button>
+                <button class="button square compact" id="map-pause" title="إيقاف مؤقت" aria-label="إيقاف مؤقت"><span data-icon="pause"></span></button>
+                <button class="button square compact" id="map-step" title="خطوة واحدة" aria-label="خطوة واحدة"><span data-icon="step"></span></button>
+                <button class="button square compact" id="map-close" title="تصغير الخريطة" aria-label="تصغير الخريطة"><span data-icon="close"></span></button>
+              </div>
+              <span class="map-tag mono" id="map-mode">LIVE</span>
+            </div>
+            <div class="map-stage"><svg id="network-map" viewBox="0 0 865 414" role="img" aria-label="الخدمات وطرق الإصلاح والفرق"></svg></div>
+            <div class="map-legend">
+              <span><i class="dot power"></i> كهرباء</span><span><i class="dot water"></i> مياه</span>
+              <span><i class="dot telecom"></i> اتصالات</span><span><i class="dot depot"></i> مخزن وشحن</span>
+            </div>
+            <div class="timeline" id="timeline-wrap">
+              <span class="mono" id="timeline-start">000</span>
+              <input type="range" min="0" max="1" value="0" id="timeline" aria-label="انتقل إلى خطوة محفوظة">
+              <span class="mono" id="timeline-end">000</span>
+            </div>
+          </section>
+
+          <section class="panel fleet-panel" aria-labelledby="fleet-title">
+            <div class="panel-heading"><div><h2 id="fleet-title">فرق الإصلاح</h2><p><span id="fleet-caption">4</span> فرق متصلة بالمحاكاة</p></div><span class="panel-icon" data-icon="teams"></span></div>
+            <div id="team-cards" class="fleet"></div>
+            <div class="inventory-block">
+              <div><h3>المخزون المتاح</h3><span id="charge-count" dir="ltr">—</span></div>
+              <div id="inventory" class="inventory"></div>
+              <p id="charge-queue"></p>
+            </div>
+          </section>
+        </div>
+
+        <div class="metrics" id="live-metrics"></div>
+
+        <div class="workspace lower-workspace">
+          <section class="panel">
+            <div class="panel-heading"><h2>مهام الإصلاح</h2><span id="task-caption"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>المهمة</th><th>الخدمة</th><th>الفريق</th><th>التقدّم</th><th>الحالة</th></tr></thead><tbody id="task-rows"></tbody></table></div>
+            <p class="integrity" id="integrity-text"></p>
+          </section>
+          <section class="panel events-panel">
+            <div class="panel-heading"><h2>سجل الأحداث</h2>
+              <select id="event-filter" aria-label="فلتر الأحداث">
+                <option value="all">كل الأحداث</option><option value="recovery">التعافي</option>
+                <option value="thermal">الحرارة</option><option value="repair">الإصلاح</option><option value="charging">الشحن</option>
+              </select>
+            </div>
+            <div id="event-list" class="event-list"></div><p class="event-count" id="event-count"></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="scenarios-page" aria-labelledby="scenarios-title" hidden>
+        <header class="page-heading"><div><h1 id="scenarios-title">مختبر السيناريوهات</h1><p>ابدأ بتجربة جاهزة أو عدّل المهام والموارد والأعطال المجدولة.</p></div></header>
+        <div class="scenario-list" id="preset-list" aria-label="السيناريوهات الجاهزة"></div>
+        <div class="page-grid equal">
+          <section class="panel block">
+            <h2>إعداد تجربة</h2>
+            <form id="experiment-form">
+              <div class="form-grid">
+                <label>اسم التجربة<input id="experiment-name" type="text" value="Recovery comparison" maxlength="100" required></label>
+                <label>السيناريو الأساسي<select id="experiment-scenario">
+                  <option value="recovery">Recovery</option><option value="demo">Normal</option><option value="charging">Charging</option>
+                  <option value="shortage">Shortage</option><option value="dependency">Dependency</option>
+                </select></label>
+                <label>سياسة التكليف<select id="policy">
+                  <option value="utility">Utility</option><option value="first_eligible">First Eligible Bid</option>
+                </select></label>
+                <label>سياسة الشحن<select id="charging-policy"><option value="fifo">FIFO</option><option value="priority">Priority</option><option value="vcg">VCG</option></select></label>
+                <label>Seed<input id="seed" type="number" min="0" max="2147483647" value="7" required></label>
+                <label>الحد الأقصى للـTicks<input id="max-ticks" type="number" min="1" max="600" value="240" required></label>
+                <label>أقصى تأخير للرسائل<input id="message-delay" type="number" min="1" max="5" value="1" required></label>
+                <label>احتمال تكرار الرسالة<input id="duplicate-rate" type="number" min="0" max="1" step="0.01" value="0" required></label>
+                <label>عتبة الحرارة التجريبية °C<input id="comparison-threshold" type="number" min="25" max="80" step="0.1" value="40" required></label>
+              </div>
+              <details class="editor"><summary>تخصيص المهام والمخزون والأحداث</summary>
+                <p>يمكن تعديل <code>tasks, stock, events, initial_batteries, charge_priorities, bid_overrides, network_faults</code>. القيم غير المكتوبة تأخذ إعدادات السيناريو.</p>
+                <textarea id="experiment-overrides" rows="7" dir="ltr" spellcheck="false" aria-label="تعديلات تجربة JSON">{}</textarea>
+                <button class="button quiet small" id="copy-sample" type="button">تحميل مثال في المحرّر</button>
+              </details>
+              <div class="actions-row">
+                <button class="button primary" type="submit"><span data-icon="play"></span> بدء التجربة</button>
+                <button class="button quiet" id="save-experiment" type="button"><span data-icon="download"></span> تنزيل الإعدادات</button>
+              </div>
+            </form>
+          </section>
+          <section class="panel block comparison-panel">
+            <h2>مقارنة سياسات التكليف</h2>
+            <p>تشغّل نفس الإعدادات مرتين على محرك Python وتغيّر قاعدة اختيار العرض بس.</p>
+            <button class="button quiet" id="compare-button"><span data-icon="compare"></span> قارن Utility وFirst Eligible</button>
+            <div id="comparison-results" aria-live="polite"></div>
+            <div class="example-links">
+              <a href="data/thermal_experiment.json" download>مثال JSON لعطل حراري</a>
+              <a href="data/handoff_experiment.json" download>مثال JSON لتسليم مهمة</a>
+              <a href="data/charging_pressure.json" download>ازدحام الشحن</a><a href="data/protocol_faults.json" download>تأخر وتكرار عرض</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+<section class="page" id="challenge-page" aria-labelledby="challenge-title" hidden>
+<header class="page-heading"><div><span class="lab-kicker">REPAIR / CITY CHALLENGE</span><h1 id="challenge-title">تحدّي الوكلاء</h1><p>توقّع القرار. اكشف الدليل. تابع الفرق في المدينة.</p></div><button class="button quiet" id="ch-full">⛶ ملء الشاشة</button></header>
+<div class="ch-toolbar"><label>التجربة<select id="ch-scenario"><option value="recovery">Recovery · استئناف الإصلاح</option><option value="demo">Normal · استعادة الخدمات</option><option value="charging">Charging · ازدحام الشحن</option><option value="shortage">Shortage · نقص القطع</option></select></label><label>Seed<input type="number" id="ch-seed" value="7" min="0" max="2147483646"></label><button class="button primary" id="ch-new">ابدأ تحدّي جديد</button><button class="button quiet" id="ch-play">▶ متابعة</button><button class="button quiet" id="ch-step">خطوة</button><label>السرعة<select id="ch-speed"><option value="900">1×</option><option value="450" selected>2×</option><option value="120">8×</option></select></label><button class="button quiet" id="ch-export">تنزيل التسجيل</button><button class="button quiet" id="ch-image">صورة 4K</button></div>
+<p class="ch-status" id="ch-status" role="status" aria-live="polite">اضغط «ابدأ تحدّي جديد» لإنشاء تشغيل من محرك Python.</p>
+<div id="ch-arena" class="ch-arena"><div class="ch-map-head"><div><span>OPERATIONS / TWO DISTRICTS</span><strong>REPAIR CITY</strong></div><div id="ch-metrics">16 AGENTS · 12 FACILITIES · 2 DEPOTS</div><span id="ch-tick">TICK 000</span></div><div id="ch-map-wrap"><svg id="ch-map" viewBox="0 0 1800 1000" role="img" aria-label="خريطة منطقتين وفرق الإصلاح المتحركة"></svg></div><div class="ch-bottom"><span>● أصفر: كهرباء</span><span>● أزرق: مياه</span><span>● أحمر: اتصالات</span><span>الشاحنات: فرق الإصلاح · المباني: المواقع · اللوحات: وكلاء الخدمات</span></div></div>
+<div class="ch-timeline"><span id="ch-index">0</span><input type="range" id="ch-range" min="0" max="0" value="0" aria-label="خطوة التسجيل"><span id="ch-end">0</span></div>
+<div class="ch-grid"><section class="panel block"><span class="lab-kicker">PREDICT / EXPLAIN</span><h2>مين هياخد المهمة؟</h2><div id="ch-question">ابدأ التجربة لعرض العروض الحقيقية قبل أول قرار تكليف.</div><div id="ch-choices" class="ch-choices"></div><button class="button primary" id="ch-reveal" disabled>اكشف قرار الوكيل</button><div id="ch-answer" aria-live="polite"></div></section><section class="panel block"><span class="lab-kicker">OBSERVER / TRACE</span><h2>تفاصيل الوكيل أو الموقع</h2><div id="ch-detail">اضغط على شاحنة أو موقع في الخريطة.</div></section><section class="panel block"><span class="lab-kicker">EVENTS / ENGINE</span><h2>سجل المدينة</h2><div id="ch-events"></div></section></div>
+<p class="ch-scope">16 وكيل Python في منطقتين: لكل منطقة 4 فرق إصلاح و3 وكلاء خدمات ووكيل مخزن وشحن. التخصيص والمخزون والشحن محلي لكل منطقة. العرض إعادة تشغيل لنتائج المحرك، مستقل عن USB والتشغيل الأساسي.</p>
+</section>
+<section class="page arena" id="arena-page" lang="en" dir="ltr" aria-labelledby="arena-title" hidden>
+  <header class="ar-hero">
+    <div class="ar-kicker"><i></i> REPAIR / MULTI-AGENT OPERATIONS</div>
+    <h1 id="arena-title">Robot Dispatch Arena</h1>
+    <p>Two competing suppliers. One factory request. Every decision is traceable.</p>
+    <div class="ar-hero-actions"><span>EGYPT CORRIDOR · SIMULATION</span><button type="button" id="ar-reset">Reset demo</button></div>
+  </header>
+  <div class="ar-status" id="ar-status" role="status">Connecting to the local engine…</div>
+  <div class="ar-stats" id="ar-stats"></div>
+  <div class="ar-top">
+    <article class="ar-panel ar-map-panel">
+      <header class="ar-head"><div><span class="ar-kicker">01 / NETWORK</span><h2>Dispatch map</h2></div><button type="button" id="ar-full" title="Enter or exit map fullscreen">⛶ Fullscreen</button></header>
+      <div class="ar-map" id="ar-map">
+        <svg id="ar-svg" viewBox="0 0 1672 941" aria-label="Interactive dispatch map"></svg>
+        <div class="ar-map-tools"><button type="button" id="ar-plus" aria-label="Zoom in">+</button><button type="button" id="ar-minus" aria-label="Zoom out">−</button><button type="button" id="ar-fit" aria-label="Reset map view">⌂</button></div>
+        <div class="ar-map-label" id="ar-map-label">Illustrated corridor · simulated distances</div>
+      </div>
+      <div class="ar-map-footer"><span><i class="ar-dot blue"></i> Modabbir</span><span><i class="ar-dot purple"></i> AgenticCore</span><span><i class="ar-dot amber"></i> Factory</span><span>Click a pin · drag to pan · use + / −</span></div>
+    </article>
+    <article class="ar-panel ar-controls">
+      <header><span class="ar-kicker">02 / REQUEST</span><h2>Factory brief</h2></header>
+      <form id="ar-form">
+        <label>Task<select id="ar-task"></select></label>
+        <div class="ar-fields">
+          <label>Robots<input id="ar-count" type="number" min="1" max="6" required></label>
+          <label>Arrival deadline (min)<input id="ar-deadline" type="number" min="1" max="720" required></label>
+          <label>Budget (credits)<input id="ar-budget" type="number" min="1" max="10000" required></label>
+          <label>Return reserve (%)<input id="ar-reserve" type="number" min="0" max="100" required></label>
+        </div>
+        <label>Optimization objective<select id="ar-objective"><option value="cost">Lowest Cost</option><option value="time">Fastest Arrival</option></select></label>
+        <label class="ar-check"><input id="ar-split" type="checkbox"> Allow both suppliers in one team</label>
+        <div id="ar-roles" class="ar-chips"></div>
+        <button class="ar-primary" id="ar-run" type="submit">Run negotiation</button>
+        <button type="button" id="ai-opt">Verify optimum</button>
+        <button type="button" id="ai-compare">Compare cost &amp; time</button>
+      </form>
+    </article>
+  </div>
+  <div class="ar-location" id="ar-location" hidden></div>
+  <div class="ar-bottom">
+    <article class="ar-panel">
+      <header class="ar-head"><div><span class="ar-kicker">03 / OPTIMIZATION</span><h2>Offer comparison</h2></div><button id="ar-export" type="button" disabled>Export JSON</button></header>
+      <div id="ar-winner" aria-live="polite"></div>
+      <div id="ar-offers"></div>
+      <div id="ar-delta" aria-live="polite"></div>
+      <div class="ar-actions">
+        <button id="ar-accept" class="ar-primary" type="button" disabled>Accept &amp; Dispatch</button>
+        <button id="ar-stress" type="button" disabled>What if a winner loses battery?</button>
+      </div>
+      <p class="ar-note" id="ar-dispatch" aria-live="polite"></p>
+    </article>
+    <article class="ar-panel">
+      <span class="ar-kicker">04 / CONTRACT NET</span><h2>Negotiation timeline</h2>
+      <ol id="ar-events" class="ar-events"></ol>
+    </article>
+  </div>
+  <div class="ar-bottom">
+    <article class="ar-panel">
+      <span class="ar-kicker">05 / SCENARIO LAB</span><h2>What if?</h2>
+      <p class="ar-note">Change the fleet in a supplier card or close a road here, then run negotiation again.</p>
+      <div id="ar-roads" class="ar-road-list"></div>
+      <details class="ar-method"><summary>How optimality is calculated</summary><p>Travel time is the edge weight in Dijkstra. For each supplier on its fastest open route, the engine estimates round-trip energy and checks robot availability, role coverage, stock, the deadline, and budget. It compares all complete bundles quoted in the final round. Cost mode breaks ties by arrival time; arrival mode breaks ties by cost. Distance, energy and prices are simulation values.</p></details>
+    </article>
+    <article class="ar-panel ar-copilot">
+      <span class="ar-kicker">06 / DECISION SUPPORT</span><h2>Dispatch Copilot <small>LOCAL</small></h2>
+      <p class="ar-note">Ask about the latest computed result. The built-in assistant explains the optimizer with no API key.</p>
+      <div class="ar-chips"><button data-ar-question="Why this team?">Why this team?</button><button data-ar-question="Which route is fastest?">Fastest route?</button><button data-ar-question="Why was M-08 rejected?">Why not M-08?</button><button data-ar-question="What if M-01 battery drops to 10%?">Battery what-if?</button></div>
+      <form id="ar-ask-form"><input id="ar-question" maxlength="200" placeholder="e.g. Could one supplier provide all robots?" aria-label="Ask the dispatch copilot" required><button type="submit" class="ar-primary">Ask</button></form>
+      <p id="ar-answer" aria-live="polite">Run a negotiation or pick a suggested question.</p>
+    </article>
+  </div>
+</section>
+
+<section class="page" id="lab-page" aria-labelledby="lab-title" hidden>
+  <header class="page-heading"><div><span class="lab-kicker">REPAIR · AGENT LAB</span><h1 id="lab-title">مختبر الوكلاء</h1><p>تتبّع قرار فريق، افتح محادثة تكليف، أو قارن أثر الشحن على عودة الخدمات.</p></div>
+    <span class="lab-badge" id="lab-source">—</span></header>
+  <div class="lab-tabs" role="group" aria-label="أدوات المختبر">
+    <button data-lab-pane="decision" aria-pressed="true">القرار والمحادثة</button>
+    <button data-lab-pane="market" aria-pressed="false">سوق الشحن</button>
+    <button data-lab-pane="study" aria-pressed="false">مقارنة السياسات</button>
+  </div>
+  <div id="lab-decision" class="lab-pane">
+    <section class="panel block">
+      <div class="section-title"><div><span class="lab-kicker">01 / BDI DECISION TRACE</span><h2>ليه الفريق اختار الفعل ده؟</h2></div>
+        <label>الفريق <select id="lab-team" dir="ltr"><option>team_1</option><option>team_2</option><option>team_3</option><option>team_4</option></select></label></div>
+      <div class="actions-row lab-controls"><button id="lab-next" class="button primary">خطوة واحدة</button><button id="lab-ten" class="button quiet">تقدّم 10 خطوات</button>
+        <button id="lab-handoff" class="button quiet">ابدأ مثال استئناف P-01</button><button id="lab-replay" class="button quiet">راجع خطوات التشغيل الحالي</button></div>
+      <label class="lab-scrub" id="lab-range-wrap" hidden>خطوة التسجيل<input id="lab-range" type="range" min="0" value="0"></label>
+      <div id="lab-bdi"></div>
+    </section>
+    <section class="panel block">
+      <div class="section-title"><div><span class="lab-kicker">02 / FIPA-INSPIRED CONTRACT NET</span><h2>محادثة التكليف</h2></div>
+        <button id="lab-network" class="button quiet small">ابدأ مثال العرض المتأخر والمكرر</button></div>
+      <p>كل محادثة جولة مستقلة. اختار مهمة عشان تتابع إعادة طرحها في جولة تانية بعد انتهاء التكليف.</p>
+      <div class="actions-row lab-controls"><label>المهمة<select id="lab-task" dir="ltr"></select></label><label>المحادثة<select id="lab-conversation" dir="ltr"></select></label></div>
+      <div id="lab-protocol"></div>
+    </section>
+  </div>
+  <div id="lab-market" class="lab-pane" hidden>
+    <section class="panel block">
+      <span class="lab-kicker">03 / CHARGING MARKET</span><h2>مين ياخد مكان الشحن؟</h2>
+      <p>جولة واحدة، 4 فرق، وكل فريق يحتاج مكانًا واحدًا. اكتب قيمة الشحن الفعلية لكل فريق والعرض اللي هيبلّغه. الترتيب عند الوصول مستقل عن العرض.</p>
+      <form id="market-form"><div class="table-wrap"><table class="lab-table"><thead><tr><th>الفريق</th><th>وقت الوصول</th><th>الأولوية</th><th>القيمة الحقيقية</th><th>العرض</th></tr></thead><tbody id="market-inputs"></tbody></table></div>
+        <div class="actions-row lab-controls"><label>الأماكن المتاحة<select id="market-slots"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <button class="button primary" type="submit">احسب التخصيص</button><button class="button quiet" type="button" id="market-honest">خلّي العروض صادقة</button>
+          <button class="button quiet" type="button" id="market-inflate">جرّب مبالغة الفريق الثالث</button></div>
+      </form>
+      <div id="market-results" aria-live="polite"></div>
+      <p class="lab-foot">في VCG، الفائز يدفع أثر غيابه على باقي الفرق. المنفعة الفردية = القيمة الحقيقية − الدفعة، ورفاه الجولة = مجموع القيم الحقيقية للفائزين. كلها نقاط افتراضية. صدق العرض نتيجة خاصة بالجولة ذات القيم الخاصة والمقاعد المتطابقة؛ مش ضمان لكل قرارات المحاكي.</p>
+    </section>
+    <section class="panel block"><span class="lab-kicker">LIVE / DEPOT</span><h2>آخر تخصيص فعلي من وكيل المخزن</h2>
+      <p>التجربة تبدأ بأربع بطاريات منخفضة؛ الوكيل يخصّص أماكن الشحن والمهمات تستمر على الخريطة.</p>
+      <div class="actions-row lab-controls"><label>سياسة المخزن<select id="live-charge"><option value="fifo">FIFO</option><option value="priority">Priority</option><option value="vcg" selected>VCG</option></select></label>
+        <button class="button primary" id="market-live">ابدأ تجربة ازدحام الشحن</button><button class="button quiet" id="market-step">تقدّم 10 خطوات</button></div>
+      <div id="live-clearing"></div>
+    </section>
+  </div>
+  <div id="lab-study" class="lab-pane" hidden>
+    <section class="panel block">
+      <span class="lab-kicker">04 / POLICY COMPARISON</span><h2>ست سياسات تحت نفس الظروف</h2>
+      <p>نجرّب طريقتين لتكليف الفريق × ثلاث طرق لتخصيص الشحن. كل السياسات تأخذ نفس الـSeeds والمخزون والأعطال المجدولة. اختبار منفصل عن التشغيل المفتوح.</p>
+      <form id="study-form" class="actions-row lab-controls">
+        <label>التجربة<select id="study-scenario"><option value="pressure">ازدحام الشحن</option><option value="recovery">تعطّل فريق (Recovery)</option><option value="shortage">نقص المخزون</option><option value="form">إعدادات محرّر السيناريوهات</option></select></label>
+        <label>أول Seed<input id="study-seed" type="number" value="7" min="0" max="2147483647" required></label>
+        <label>عدد البذور (1–30)<input id="study-count" type="number" value="20" min="1" max="30" required></label>
+        <button class="button primary" id="study-start" type="submit">شغّل المقارنة</button>
+        <button class="button quiet" id="study-save" type="button" disabled>تنزيل نتائج كل Seed</button>
+      </form>
+      <div id="study-status" role="status" aria-live="polite">جاهز لتشغيل المقارنة.</div><progress id="study-progress" value="0" max="1" hidden></progress>
+      <div id="study-results"></div>
+    </section>
+  </div>
+</section>
+
+      <section class="page" id="reports-page" aria-labelledby="reports-title" hidden>
+        <header class="page-heading">
+          <div><h1 id="reports-title">تقارير المحاكاة</h1><p id="report-caption">حمّل تقرير Word قابل للتعديل للتجربة الحالية.</p></div>
+          <div class="actions-row">
+            <button class="button quiet" id="export-button"><span data-icon="download"></span> تنزيل JSON</button>
+            <button class="button primary" id="report-button"><span data-icon="report"></span> تنزيل تقرير Word</button>
+          </div>
+        </header>
+        <p class="notice" id="live-report-hint" hidden>شغّل محرك Python المحلي علشان تنزّل تقرير Word.</p>
+        <div class="metrics report-metrics" id="report-metrics"></div>
+        <div class="page-grid">
+          <section class="panel block"><h2>فترات انقطاع الخدمات</h2><p id="chart-caption"></p>
+            <div id="outage-chart" class="outage-chart"></div>
+          </section>
+          <section class="panel block"><h2>ملخص التشغيل</h2><dl class="facts" id="report-details"></dl></section>
+        </div>
+      </section>
+
+      <section class="page" id="hardware-page" aria-labelledby="hardware-title" hidden>
+        <header class="page-heading">
+          <div><h1 id="hardware-title">ربط الماكيت</h1><p>قراءة الحرارة والرطوبة من ESP32 وعرض حالة الخدمات بالمؤشرات.</p></div>
+        </header>
+        <div class="page-grid equal">
+          <section class="panel block">
+            <div class="section-title"><h2>ESP32 عبر USB Serial</h2><span class="panel-icon" data-icon="chip"></span></div>
+            <p id="serial-status" aria-live="polite">جارٍ فحص الاتصال…</p>
+            <div class="serial-row"><label>منفذ USB<select id="ports" aria-label="منفذ USB"><option value="">اختار المنفذ</option></select></label>
+              <button class="button square" id="refresh-ports" title="تحديث المنافذ" aria-label="تحديث المنافذ"><span data-icon="undo"></span></button>
+              <button class="button primary" id="connect-button">اتصال</button>
+              <button class="button quiet" id="disconnect-button" disabled>فصل</button>
+            </div>
+            <dl class="facts thermal-facts">
+              <div><dt>آخر قراءة فعلية</dt><dd id="hardware-temp" dir="ltr">—</dd></div>
+              <div><dt>الرطوبة</dt><dd id="hardware-humidity" dir="ltr">—</dd></div>
+              <div><dt>عمر القراءة</dt><dd id="hardware-age">—</dd></div>
+              <div><dt>مصدر مؤشرات الماكيت</dt><dd id="hardware-output">Live</dd></div>
+            </dl>
+            <button class="button quiet" id="arm-button" disabled><span data-icon="chip"></span> فعّل التحكم بالحرارة من ESP32</button>
+          </section>
+          <section class="panel block thermal-panel">
+            <div class="section-title"><h2>التجربة الحرارية</h2><span class="panel-icon" data-icon="thermal"></span></div>
+            <p>عند عتبة الحرارة، المحاكي يعزل الكهرباء، فتتوقف المياه والاتصالات بسبب اعتمادهم عليها.</p>
+            <div class="thermal-state" id="thermal-status" aria-live="polite">ابدأ تجربة حرارية علشان تفعّل القاعدة.</div>
+            <div class="actions-row">
+              <label class="threshold-field">عتبة العرض °C<input type="number" id="threshold" min="25" max="80" step="0.1" value="40"></label>
+              <button class="button primary" id="thermal-start">ابدأ تجربة حرارية</button>
+              <button class="button quiet" disabled id="thermal-reset">إعادة توصيل بعد التبريد</button>
+            </div>
+            <div class="virtual-controls">
+              <h3>قراءة تجريبية</h3>
+              <div class="actions-row">
+                <input type="number" id="virtual-temp" aria-label="حرارة تجريبية بالدرجة المئوية" min="-40" max="125" step="0.1" value="48">
+                <button class="button quiet" id="send-temperature">ابعت القراءة</button>
+                <button class="button quiet" id="send-cool">محاكاة التبريد</button>
+              </div>
+              <p id="thermal-cycle" class="lab-foot"></p><p id="thermal-reading">آخر قراءة في التجربة · —</p>
+            </div>
+          </section>
+        </div>
+<section class="panel block hardware-guide"><div class="section-title"><div><span class="lab-kicker">ARDUINO UNO / DEPOT</span><h2>إنذار المخزن</h2></div><span class="panel-icon" data-icon="chip"></span></div>
+<p>أول رفض لحجز قطعة يشغّل لمبة المخزن وثلاث صفارات. اللمبة تفضّل منوّرة لحد تأكيد التنبيه. في Replay اللمبة بس بتعرض حالة الخطوة.</p>
+<div class="serial-row"><label>منفذ Arduino Uno<select id="uno-port"></select></label>
+<button class="button quiet" id="uno-refresh">تحديث المنافذ</button><button class="button primary" id="uno-connect">اتصال Uno</button><button class="button quiet" id="uno-disconnect">فصل Uno</button>
+<button class="button quiet" id="uno-ack">تأكيد التنبيه</button></div>
+<dl class="facts"><div><dt>اتصال الأردوينو</dt><dd id="uno-status">—</dd></div><div><dt>حالة المخزن في الخطوة المعروضة</dt><dd id="uno-state">—</dd></div><div><dt>آخر تأكيد من البوردة</dt><dd id="uno-confirmed">—</dd></div></dl></section>
+
+        <section class="panel block hardware-guide">
+          <h2>دائرة الماكيت منخفضة الجهد</h2>
+          <div class="table-wrap"><table><thead><tr><th>المكوّن</th><th>الطرف على ESP32</th></tr></thead><tbody>
+            <tr><td>كهرباء: أصفر / مياه: أزرق / اتصالات: أحمر (مقاومة 330 Ω لكل لمبة)</td><td dir="ltr">GPIO25 / GPIO26 / GPIO27</td></tr>
+            <tr><td>SHT31، إشارتا SDA وSCL</td><td dir="ltr">GPIO21 / GPIO22</td></tr>
+            <tr><td>SHT31، التغذية والأرضي</td><td dir="ltr">3V3 / GND</td></tr>
+            <tr><td>Arduino Uno: لمبة المخزن / إشارة البازر</td><td>D8 / D9 (رجل البازر افتراضية قابلة للتغيير)</td></tr>
+            <tr><td>ESP32: LED حراري اختياري بمقاومة 330 Ω</td><td dir="ltr">GPIO33</td></tr>
+          </tbody></table></div>
+          <p>تفاصيل التركيب ورفع الـFirmware في <code>README_AR.md</code>. الفصل بيحصل جوه المحاكاة ومؤشرات الماكيت.</p>
+        </section>
+      </section>
+
+      <footer class="footer"><span class="mono">REPAIR / AI314</span><span>Multi-Agent Infrastructure Recovery Simulator</span></footer>
+    </main>
+  </div>
+  <noscript>فعّل JavaScript لعرض منصة REPAIR.</noscript>
+<button id="ai-float" title="Ask ARIA about this page" dir="ltr">✦ ARIA</button>
+</body>
+</html>
+

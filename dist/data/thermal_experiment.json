@@ -1,0 +1,23 @@
+{
+  "schema": "repair-experiment/1",
+  "name": "Thermal isolation and restart",
+  "scenario": "dependency",
+  "thermal_threshold_c": 40,
+  "events": [
+    {
+      "kind": "temperature",
+      "tick": 45,
+      "temp_c": 48
+    },
+    {
+      "kind": "temperature",
+      "tick": 62,
+      "temp_c": 34
+    },
+    {
+      "kind": "thermal_reset",
+      "tick": 63
+    }
+  ]
+}
+

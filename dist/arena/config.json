@@ -1,0 +1,51 @@
+{
+  "map_image": "egypt-map.png",
+  "map_size": [1672, 941],
+  "factory": {"name": "Nile Works Factory", "node": "cairo"},
+  "companies": [
+    {
+      "id": "modabbir", "prefix": "M", "name": "Modabbir Robotics", "node": "alexandria",
+      "image": "modabbir.jpg", "color": "#1a73e8", "parts": {"module": 3, "bearing": 4},
+      "robots": [
+        ["Electrical", 96, "Available", 48, 1.16], ["Mechanical", 91, "Available", 82, 1.04],
+        ["Inspection", 94, "Available", 76, 1.01], ["Electrical", 88, "Busy", 53, 1.12],
+        ["Mechanical", 65, "Charging", 73, 1.03], ["Inspection", 99, "Busy", 59, 1.03],
+        ["Mechanical", 57, "Available", 63, 1.28], ["Electrical", 27, "Available", 41, 1.18],
+        ["Inspection", 87, "Available", 86, 1.06], ["Electrical", 89, "Available", 64, 1.03]
+      ]
+    },
+    {
+      "id": "agenticcore", "prefix": "A", "name": "AgenticCore", "node": "suez",
+      "image": "agenticcore.jpg", "color": "#8f43db", "parts": {"module": 3, "bearing": 3},
+      "robots": [
+        ["Electrical", 75, "Available", 111, 0.96], ["Mechanical", 85, "Available", 54, 1.02],
+        ["Inspection", 90, "Available", 45, 1.02], ["Mechanical", 87, "Busy", 45, 1.13],
+        ["Electrical", 34, "Available", 77, 1.13], ["Inspection", 88, "Charging", 47, 1.04],
+        ["Electrical", 68, "Available", 124, 1.15], ["Mechanical", 88, "Available", 68, 1.07]
+      ]
+    }
+  ],
+  "nodes": {
+    "alexandria": [678, 107, "Alexandria"],
+    "damanhur": [737, 157, "Damanhur"],
+    "tanta": [820, 197, "Tanta"],
+    "banha": [858, 257, "Banha"],
+    "desert": [682, 249, "Desert junction"],
+    "cairo": [841, 329, "Cairo"],
+    "suez": [1118, 287, "Suez"],
+    "ismailia": [1087, 190, "Ismailia"],
+    "zagazig": [923, 220, "Zagazig"]
+  },
+  "roads": [
+    ["alexandria", "damanhur", 62, 44, [[697, 129], [712, 136]]],
+    ["damanhur", "tanta", 70, 53, [[774, 177]]],
+    ["tanta", "banha", 53, 44, [[842, 221], [870, 239]]],
+    ["banha", "cairo", 46, 39, [[830, 288]]],
+    ["alexandria", "desert", 102, 66, [[638, 149], [646, 194]]],
+    ["desert", "cairo", 113, 72, [[716, 275], [775, 275], [802, 302]]],
+    ["suez", "cairo", 131, 91, [[1053, 318], [989, 346], [909, 355]]],
+    ["suez", "ismailia", 82, 64, [[1098, 262], [1086, 223]]],
+    ["ismailia", "zagazig", 74, 55, [[1032, 191], [975, 196]]],
+    ["zagazig", "banha", 44, 35, [[898, 240]]]
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REPAIR | دليل ARIA</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#111514;color:#f3efe6;max-width:940px;padding:35px 5%;font:17px/1.9 "Segoe UI",Tahoma,Arial}h1,h2,b,summary,a{color:#f1c17c}h1{font-size:34px;line-height:1.35;margin:12px 0}h2{border-top:1px solid #425149;padding-top:18px;margin-top:25px;font-size:23px}code,pre,.eng{direction:ltr;unicode-bidi:isolate;font:15px/1.6 Consolas,monospace;color:#a3eace;overflow-wrap:anywhere}pre,.eng{display:block;white-space:pre-wrap;text-align:left;padding:12px 15px;background:#202a26;border-left:3px solid #7edab0;border-radius:6px;margin:9px 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #37453f;padding:9px;text-align:right;vertical-align:top}td:first-child{color:#a3eace}button{background:#f1c17c;color:#111;border:0;padding:10px 18px;cursor:pointer;font-weight:bold;border-radius:8px}small{color:#bdcfc7}li{margin:6px 0}@media print{body,*{background:white!important;color:black!important}button{display:none}h2{break-after:avoid}pre,tr{break-inside:avoid}}@media(max-width:590px){body{font-size:15px}td{display:block}pre,code{font-size:13px}}</style>
+<button onclick="window.print()">طباعة أو حفظ PDF</button>
+<h1>دليل تشغيل REPAIR مع ARIA</h1>
+<small>AI314 • دليل العرض للفريق • نسخة Windows</small>
+<p>ابدأ بالمقارنة بين فريقين، ثم غيّر شرطًا واحدًا قدام الدكتور. خليه يشوف إزاي القرار اتغير وإزاي اتأكدنا من صحته.</p>
+<h2>١. أول تشغيل</h2>
+<ol><li>فك الضغط بالكامل في مجلد جديد. افتح مجلد <code>REPAIR_ARIA</code>. يلزم Python 3.10 أو أحدث. لو مش موجود نزّله من <a href="https://www.python.org/downloads/windows/">موقع Python</a> وفعّل إضافته إلى PATH.</li>
+<li>اضغط مرتين على <code>START_ARIA.bat</code>. سيب النافذة السوداء مفتوحة. لو المتصفح ما فتحش انسخ الرابط اللي ظهر فيها بما فيه <code>/#aria</code>. تجنّب فتح ملف index.html مباشرة.</li>
+<li>ابدأ بوضع <code>Offline · Course index</code> وخلي فلتر المصادر <code>All sources + tools</code>. لو حددت مادة بعينها، الأسئلة هتبحث في المادة دي فقط.</li>
+<li>اضغط <code>Compare the two teams</code>. في الوضع الافتراضي راجع 209 و138 في الصف الأول، و261 و91 في الصف التاني. لو الأرقام مختلفة اضغط <code>Restore defaults</code> وأعد السؤال.</li></ol>
+<p>بديل التشغيل من Terminal داخل المجلد</p><pre>python aria_start.py</pre>
+<h2>٢. اختيار طريقة الإجابة</h2>
+<table><tr><td>Offline</td><td>بحث BM25 في صفحات المراجع، ملاحظات تعليمية جاهزة للموضوعات الأساسية وأدوات حساب حقيقية. عند عدم وجود شرح جاهز هتشوف أقرب مقتطف. الوضع ده مش نموذج لغوي متدرّب.</td></tr>
+<tr><td>Local · Ollama</td><td>شغّل <code>SETUP_LOCAL_AI.bat</code>. لو Ollama مش موجود هيفتح لك موقع التثبيت. ثبّته وافتحه وشغّل الملف تاني عشان ينزّل <code>qwen2.5:3b</code> مرة واحدة. بعدها اختار Local من أعلى الصفحة، وجرّب سؤال نظري. لازم اسم الموديل يظهر فوق الإجابة عشان تتأكد إنه رد. التحميل يحتاج إنترنت ومساحة متاحة على القرص.</td></tr>
+<tr><td>Cloud · OpenAI</td><td>شغّل <code>START_CLOUD.bat</code> وأدخل مفتاح الـAPI في نافذة التشغيل المحلية. الأحرف مش هتظهر. المفتاح بيعيش في الجلسة الحالية. اختار Cloud من الصفحة. النموذج الافتراضي <code>gpt-4.1-mini</code> ويحتاج رصيد API مستقل. لا ترسل المفتاح في الشات.</td></tr>
+<tr><td>Hybrid</td><td>شغّل Ollama وافتح المنصة من START_CLOUD ثم اختار Hybrid. للأسئلة الدراسية يجرب السحابة ثم Ollama ثم البحث المحلي. الأسئلة والمقتطفات المختارة وآخر أسئلة ممكن تتبعت لمزود السحابة. الحسابات المباشرة للمحرك محلية. اختار Offline لو عايز تمنع استدعاء النماذج.</td></tr></table>
+<p>اللاب Dell Precision 5550 بذاكرة 32GB مناسب كبداية لتجربة موديل 3B. السرعة الفعلية تعتمد على الجهاز والتعريفات. للتأكد نفّذ <code>ollama list</code>. تغيير النموذج اختياري بمتغيرات <code>ARIA_LOCAL_MODEL</code> و<code>ARIA_CLOUD_MODEL</code>. اضبطها قبل التشغيل.</p>
+<h2>٣. سيناريو المناقشة في خمس دقائق</h2>
+<p>افتح العرض بالجملة دي</p><div class="eng">If the factory can save 47 minutes by spending 52 more credits, which team should it choose? Let’s change the objective and check both decisions.</div>
+<b>١ — قارن الهدفين من الإعدادات الافتراضية</b>
+<pre>Find the cheapest team and compare it with the fastest arrival. Verify the global optimum.</pre>
+<p>اختيار أقل تكلفة هو M-01 وA-02 وA-03 بقيمة 209 ووصول 138 دقيقة. الأسرع A-01 وA-02 وA-03 بقيمة 261 ووصول 91 دقيقة. لو تكلفة توقف المصنع أعلى من 52 ÷ 47 ≈ 1.106 رصيد لكل دقيقة، فالاختيار الأسرع أوفر إجمالًا بافتراض تساوي باقي التكاليف.</p>
+<b>٢ — اضغط Method and checks</b>
+<p>وضح إن المحرك الأصلي بيفحص مجموعات الموردين، والمراجع الرياضي بيعمل Branch and Bound على قرارات اختيار كل روبوت. الاتنين بيستخدموا نفس أهلية الروبوتات والأسعار والمسارات. الفرق 0% يعني توافق الهدف داخل الجولة دي. مفيش إثبات إن جدول المدينة بالكامل مثالي أو إن السعر ده أقل سعر ممكن عبر كل قواعد التفاوض.</p>
+<b>٣ — غيّر الميزانية</b><pre>Reduce the budget to 200 credits and renegotiate.</pre>
+<p>العرض الأول 209 أكبر من 200، فقاعدة التفاوض بتخصم 12 لكل روبوت في الجولة التانية. 209 − 36 = 173. جرّب كمان <code>Budget 100</code> وهتظهر عدم إمكانية التخصيص. اضغط Restore defaults قبل التجربة التالية.</p>
+<pre>Why was M-08 excluded?
+What if a winner loses battery?</pre>
+<p>كل سؤال بيغيّر نسخة من الطلب داخل الشات. <code>Open this request in Arena</code> ينقل الإعدادات للخريطة. الإرسال الفعلي داخل المحاكاة له زر مستقل <code>Accept &amp; Dispatch</code>. من صفحة Arena استخدم Verify optimum أو Compare cost &amp; time. اضغط Use current Arena inputs لما تحب ترجع للإعدادات الحالية من الواجهة.</p>
+<b>٤ — اربط النظرية بالمحاكاة</b>
+<pre>Explain BDI in REPAIR.
+Run Recovery and explain P-01.</pre>
+<p>افتح View replay. عند خطوة 50 هتشوف نتيجة قرار Tick 49. الفريق الأول تعطل عند 21، واتفتحت المهمة تاني عند 32، والتاني استأنف من 2/6 عند 49. بعد تنفيذ وحدة الإصلاح الحالة بقت 3/6. زمن الانقطاع 28 Tick. اضغط ARIA واسأل</p>
+<pre>Inspect current simulation team 2</pre>
+<p>التجربة الجديدة منفصلة عن التشغيل الحي. فتح Replay بيغيّر العرض وقد يحدّث مؤشرات الماكيت لو موصل. استخدم العودة إلى Live لاسترجاع العرض الحي.</p>
+<b>٥ — مثال الدكتور من المحاضرة الرابعة، سلايد 29</b>
+<pre>Verify the VCG lecture example.
+VCG bids 8, 5, 3 with 2 slots</pre>
+<p>الفريقان الأول والثاني يفوزان. كل واحد يدفع 3، ومجموع القيم الفائزة 13. مجموع المدفوعات 6. غيّر العروض قدام الدكتور في Mathematical lab.</p>
+<h2>٤. معمل الرياضيات</h2>
+<p>افتح Mathematical lab من العمود الجانبي. اختار النموذج وعدّل الأرقام ثم Solve model. البيانات JSON، استخدم النقطة العشرية والأقواس الإنجليزية. النماذج الستة الافتراضية تشتغل بدون SciPy.</p>
+<table><tr><td>VCG</td><td>من 1 إلى 4 فرق، وكل فريق يطلب مكان شحن واحد بحد أقصى.</td></tr><tr><td>2 × 2 game</td><td>مصفوفة A لعائد لاعب الصف وB للاعب العمود. الأداة تحسب توازنات Nash النقية والمزيج الداخلي الفريد إن وجد وPareto للنتائج النقية. لا تعدد كل التوازنات المختلطة في الحالات المنحلة.</td></tr><tr><td>Transportation</td><td>أدخل supply وdemand متوازنين ومصفوفة cost. أضف cap بنفس الأبعاد لتحديد السعة. الصفر يمنع المسار. الأداة تحل بالتدفق الأقل تكلفة حتى 12×12، ولا تعرض خطوات VAM وMODI. المثال الافتراضي تكلفته 170.</td></tr><tr><td>LP / Integer / Binary</td><td>c معاملات الهدف، A مصفوفة القيود، b الطرف الأيمن. النموذج A·x ≤ b وx ≥ 0. اعكس الإشارة للطرفين لتمثيل ≥. المساواة تُكتب كقيدين. غيّر sense بين max وmin. المعمل يدعم نوع متغير موحد لكل مسألة.</td></tr></table>
+<pre>Max 3x + 5y subject to x &lt;= 4, 2y &lt;= 12, 3x + 2y &lt;= 18
+Integer max 3x + 2y subject to 2x + 3y &lt;= 7</pre>
+<p>الحل الأول x=2 وy=6 والهدف 36. الحل الصحيح الثاني x=3 وy=0 والهدف 9. الأمثلة الصغيرة ذات المعاملات الموجبة المحدودة تعمل محليًا. للمسائل العامة شغّل <code>SETUP_MATH.bat</code> مرة بإنترنت لتثبيت SciPy ومكتبات Word وUSB. النماذج اللغوية ممكن تقترح صياغة مسألة لفظية. راجع معاملاتها تحت Method and checks قبل الاعتماد عليها.</p>
+<h2>٥. أسئلة جاهزة للتجربة</h2>
+<pre>What is PEAS?
+Explain the Contract Net protocol.
+What is RAG?
+Run a power failure simulation.
+Run the shortage scenario.
+Compare Utility and First Eligible.
+Close the Suez road and find the cheapest team.
+Find the fastest team within 150 minutes.
+Find the cheapest team from a single supplier.</pre>
+<p>للمقارنة ابدأ من Restore defaults كل مرة. أوامر المحاكاة بتتعرف على صيغ إنجليزية محددة. اختار زر التجربة أو استخدم المعمل لو السؤال مركب. راجع القيود المعروضة، خصوصًا لو السؤال فيه أرقام كتير. ما تفترضش إن شرط جديد اتنفذ لو مش ظاهر.</p>
+<h2>٦. المراجع والصوت والملفات</h2>
+<p>الفهرس فيه نصوص 208 صفحات AI314 و95 صفحة OR و22 صفحة من التقرير و1491 صفحة من 17 ملف Stanford. منها 11 صفحة استُخرجت بـOCR وقد تحتوي أخطاء. مش كل رسمة أو معادلة اتحولت لنص. الجلستان 14 و16 روابط مشاهدة فقط من <a href="https://cs329z.stanford.edu/">صفحة ستانفورد</a>. الفهرس لا يشمل النص الصوتي الكامل للفيديوهات.</p>
+<p>استخدم فلتر المادة لعزل البحث. اضغط على اسم المصدر أسفل الإجابة لمراجعة النص. أرقام الكود تمثل بداية الدالة. آخر 12 نتيجة بتتحفظ في المتصفح على نفس عنوان الخادم. New chat يمسحها وSave report ينزّل تقرير نصي. Dictate يحتاج إذن الميكروفون وقد يستخدم خدمة المتصفح عبر الإنترنت. Read / stop يستخدم الأصوات المتاحة على جهازك.</p>
+<p>الـZIP الأصلي للـArena مفيهوش صور الشركتين والخريطة المخصصة. هتظهر الخريطة التخطيطية. لو عندك الصور ضع <code>modabbir.jpg</code> و<code>agenticcore.jpg</code> و<code>egypt-map.png</code> داخل <code>dist/arena/images/</code>. الخريطة الأصلية 1672×941. تقدر تغيّر أسماء الصور من <code>dist/arena/config.json</code>.</p>
+<h2>٧. مكان الكود واختباراته</h2>
+<table><tr><td>aria/service.py</td><td>توجيه الأسئلة وقراءة الـSnapshot وتشغيل السيناريوهات</td></tr><tr><td>aria/dispatch.py</td><td>التخصيص الثنائي والتحقق من الحل</td></tr><tr><td>aria/mathlab.py</td><td>أدوات الألعاب والشحن والنقل والتحسين</td></tr><tr><td>aria/knowledge.py</td><td>فهرس BM25 والملاحظات والاتصال بالنماذج</td></tr><tr><td>aria/planner.py</td><td>اقتراح صياغة رياضية من نص المسألة عند توفر موديل</td></tr><tr><td>aria/corpus.json.gz</td><td>نصوص المراجع حسب الصفحة</td></tr><tr><td>dist/aria.js + aria.css</td><td>واجهة المحادثة والمعمل والذاكرة والصوت</td></tr><tr><td>dashboard_server.py</td><td>خدمة ARIA والربط بمحرك Python</td></tr></table>
+<pre>python -m unittest test_aria test_arena test_challenge repair.test_engine tests.test_course
+python check_project.py</pre>
+<p>الفحص الثاني يحتاج مكتبات التقارير. اختبارات البوردات على الكمبيوتر تستخدم بدائل برمجية ولا تعني تجربة الماكيت الفعلي. نماذج اللغة غير مضمّنة في الملف. اختبار التكامل مع السحابة وOllama استخدم ردودًا تجريبية، فجرّب الموديل المختار قبل المناقشة.</p></html>

@@ -1,0 +1,6221 @@
+{
+  "summary": {
+    "version": "1.0.0",
+    "scenario": "recovery",
+    "agent_count": 8,
+    "ticks": 117,
+    "tasks_completed": 6,
+    "tasks_total": 6,
+    "incomplete_tasks": [],
+    "services": {
+      "power": true,
+      "water": true,
+      "telecom": true
+    },
+    "services_restored": 3,
+    "stock_at_depot": {
+      "electrical": 1,
+      "mechanical": 1,
+      "telecom": 1
+    },
+    "available_stock": {
+      "electrical": 1,
+      "mechanical": 1,
+      "telecom": 1
+    },
+    "consumed_parts": {
+      "electrical": 2,
+      "telecom": 2,
+      "mechanical": 2
+    },
+    "messages_sent": 189,
+    "messages_delivered": 189,
+    "duplicate_deliveries_scheduled": 0,
+    "recovery_time_ticks": 28,
+    "all_teams_settled": true,
+    "service_loss_area": 18980,
+    "energy_used": 134,
+    "reassignments": 1,
+    "stale_actions_rejected": 0,
+    "invariant_checks": 117,
+    "invariant_violations": 0
+  },
+  "config": {
+    "max_ticks": 240,
+    "seed": 7,
+    "max_message_delay": 1,
+    "duplicate_rate": 0,
+    "energy_capacity": 100,
+    "move_energy": 1,
+    "repair_energy": 2,
+    "safety_margin": 5,
+    "charge_rate": 10,
+    "charge_slots": 2
+  },
+  "tasks": [
+    {
+      "id": "P-01",
+      "service": "power",
+      "node": "P1",
+      "skill": "electrical",
+      "part": "electrical",
+      "duration": 6,
+      "benefit": 240,
+      "priority": 10,
+      "prerequisites": [],
+      "epoch": 2,
+      "state": "COMPLETED",
+      "progress": 6,
+      "part_consumed": true,
+      "created_tick": 0,
+      "completed_tick": 53
+    },
+    {
+      "id": "P-02",
+      "service": "power",
+      "node": "P2",
+      "skill": "electrical",
+      "part": "electrical",
+      "duration": 5,
+      "benefit": 240,
+      "priority": 9,
+      "prerequisites": [],
+      "epoch": 1,
+      "state": "COMPLETED",
+      "progress": 5,
+      "part_consumed": true,
+      "created_tick": 0,
+      "completed_tick": 26
+    },
+    {
+      "id": "W-01",
+      "service": "water",
+      "node": "W1",
+      "skill": "mechanical",
+      "part": "mechanical",
+      "duration": 6,
+      "benefit": 80,
+      "priority": 8,
+      "prerequisites": [
+        "power"
+      ],
+      "epoch": 1,
+      "state": "COMPLETED",
+      "progress": 6,
+      "part_consumed": true,
+      "created_tick": 0,
+      "completed_tick": 82
+    },
+    {
+      "id": "W-02",
+      "service": "water",
+      "node": "W2",
+      "skill": "mechanical",
+      "part": "mechanical",
+      "duration": 4,
+      "benefit": 80,
+      "priority": 7,
+      "prerequisites": [
+        "power"
+      ],
+      "epoch": 1,
+      "state": "COMPLETED",
+      "progress": 4,
+      "part_consumed": true,
+      "created_tick": 0,
+      "completed_tick": 111
+    },
+    {
+      "id": "C-01",
+      "service": "telecom",
+      "node": "C1",
+      "skill": "telecom",
+      "part": "telecom",
+      "duration": 5,
+      "benefit": 60,
+      "priority": 7,
+      "prerequisites": [
+        "power"
+      ],
+      "epoch": 1,
+      "state": "COMPLETED",
+      "progress": 5,
+      "part_consumed": true,
+      "created_tick": 0,
+      "completed_tick": 80
+    },
+    {
+      "id": "C-02",
+      "service": "telecom",
+      "node": "C2",
+      "skill": "telecom",
+      "part": "telecom",
+      "duration": 4,
+      "benefit": 60,
+      "priority": 6,
+      "prerequisites": [
+        "power"
+      ],
+      "epoch": 1,
+      "state": "COMPLETED",
+      "progress": 4,
+      "part_consumed": true,
+      "created_tick": 0,
+      "completed_tick": 78
+    }
+  ],
+  "teams": {
+    "team_1": {
+      "id": "team_1",
+      "skills": [
+        "electrical"
+      ],
+      "position": "D",
+      "battery": 88,
+      "enabled": true,
+      "transit_target": null,
+      "transit_remaining": 0,
+      "carried": {},
+      "last_result": {
+        "kind": "MOVE",
+        "ok": true
+      },
+      "mode": "IDLE",
+      "last_decision": "At depot and available"
+    },
+    "team_2": {
+      "id": "team_2",
+      "skills": [
+        "electrical",
+        "telecom"
+      ],
+      "position": "D",
+      "battery": 40,
+      "enabled": true,
+      "transit_target": null,
+      "transit_remaining": 0,
+      "carried": {},
+      "last_result": {
+        "kind": "MOVE",
+        "ok": true
+      },
+      "mode": "IDLE",
+      "last_decision": "At depot and available"
+    },
+    "team_3": {
+      "id": "team_3",
+      "skills": [
+        "mechanical"
+      ],
+      "position": "D",
+      "battery": 56,
+      "enabled": true,
+      "transit_target": null,
+      "transit_remaining": 0,
+      "carried": {},
+      "last_result": {
+        "kind": "MOVE",
+        "ok": true
+      },
+      "mode": "IDLE",
+      "last_decision": "At depot and available"
+    },
+    "team_4": {
+      "id": "team_4",
+      "skills": [
+        "mechanical",
+        "telecom"
+      ],
+      "position": "D",
+      "battery": 82,
+      "enabled": true,
+      "transit_target": null,
+      "transit_remaining": 0,
+      "carried": {},
+      "last_result": {
+        "kind": "MOVE",
+        "ok": true
+      },
+      "mode": "IDLE",
+      "last_decision": "W-02: U=0.194, energy=18"
+    }
+  },
+  "assignments": [],
+  "reservations": [
+    {
+      "id": "res-00001",
+      "task_id": "P-01",
+      "epoch": 1,
+      "team_id": "team_1",
+      "part": "electrical",
+      "quantity": 1,
+      "status": "CONSUMED"
+    },
+    {
+      "id": "res-00002",
+      "task_id": "P-02",
+      "epoch": 1,
+      "team_id": "team_2",
+      "part": "electrical",
+      "quantity": 1,
+      "status": "CONSUMED"
+    },
+    {
+      "id": "res-00003",
+      "task_id": "P-01",
+      "epoch": 2,
+      "team_id": "team_2",
+      "part": "electrical",
+      "quantity": 0,
+      "status": "RESERVED"
+    },
+    {
+      "id": "res-00004",
+      "task_id": "C-01",
+      "epoch": 1,
+      "team_id": "team_2",
+      "part": "telecom",
+      "quantity": 1,
+      "status": "CONSUMED"
+    },
+    {
+      "id": "res-00005",
+      "task_id": "W-01",
+      "epoch": 1,
+      "team_id": "team_3",
+      "part": "mechanical",
+      "quantity": 1,
+      "status": "CONSUMED"
+    },
+    {
+      "id": "res-00006",
+      "task_id": "C-02",
+      "epoch": 1,
+      "team_id": "team_4",
+      "part": "telecom",
+      "quantity": 1,
+      "status": "CONSUMED"
+    },
+    {
+      "id": "res-00007",
+      "task_id": "W-02",
+      "epoch": 1,
+      "team_id": "team_3",
+      "part": "mechanical",
+      "quantity": 1,
+      "status": "CONSUMED"
+    }
+  ],
+  "operators": {
+    "power_op": {
+      "known_services": {
+        "power": true,
+        "telecom": true,
+        "water": true
+      },
+      "last_decision": "Completion report for P-01"
+    },
+    "water_op": {
+      "known_services": {
+        "water": true,
+        "power": true,
+        "telecom": true
+      },
+      "last_decision": "Completion report for W-02"
+    },
+    "telecom_op": {
+      "known_services": {
+        "telecom": true,
+        "power": true,
+        "water": true
+      },
+      "last_decision": "Completion report for C-01"
+    }
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "tick": 0,
+      "kind": "SERVICE_STATUS",
+      "actor": "power_op",
+      "text": "POWER is DOWN",
+      "data": {
+        "available": false
+      }
+    },
+    {
+      "sequence": 2,
+      "tick": 0,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "power_op",
+      "text": "P-01, epoch=1, skill=electrical",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 3,
+      "tick": 0,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "power_op",
+      "text": "P-02, epoch=1, skill=electrical",
+      "data": {
+        "task_id": "P-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 4,
+      "tick": 0,
+      "kind": "SERVICE_STATUS",
+      "actor": "telecom_op",
+      "text": "TELECOM is DOWN",
+      "data": {
+        "available": false
+      }
+    },
+    {
+      "sequence": 5,
+      "tick": 0,
+      "kind": "DEPENDENCY_WAIT",
+      "actor": "telecom_op",
+      "text": "C-01: Waiting for dependency: power",
+      "data": {
+        "task_id": "C-01"
+      }
+    },
+    {
+      "sequence": 6,
+      "tick": 0,
+      "kind": "DEPENDENCY_WAIT",
+      "actor": "telecom_op",
+      "text": "C-02: Waiting for dependency: power",
+      "data": {
+        "task_id": "C-02"
+      }
+    },
+    {
+      "sequence": 7,
+      "tick": 0,
+      "kind": "SERVICE_STATUS",
+      "actor": "water_op",
+      "text": "WATER is DOWN",
+      "data": {
+        "available": false
+      }
+    },
+    {
+      "sequence": 8,
+      "tick": 0,
+      "kind": "DEPENDENCY_WAIT",
+      "actor": "water_op",
+      "text": "W-01: Waiting for dependency: power",
+      "data": {
+        "task_id": "W-01"
+      }
+    },
+    {
+      "sequence": 9,
+      "tick": 0,
+      "kind": "DEPENDENCY_WAIT",
+      "actor": "water_op",
+      "text": "W-02: Waiting for dependency: power",
+      "data": {
+        "task_id": "W-02"
+      }
+    },
+    {
+      "sequence": 10,
+      "tick": 1,
+      "kind": "BID_SENT",
+      "actor": "team_1",
+      "text": "P-01: U=0.594, energy=20",
+      "data": {
+        "task_id": "P-01",
+        "estimate": {
+          "utility": 0.5935,
+          "estimated_ticks": 10,
+          "total_energy": 20,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.01,
+            "time_cost": 0.25,
+            "energy_cost": 0.2
+          }
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "tick": 1,
+      "kind": "BID_SENT",
+      "actor": "team_2",
+      "text": "P-01: U=0.594, energy=20",
+      "data": {
+        "task_id": "P-01",
+        "estimate": {
+          "utility": 0.5935,
+          "estimated_ticks": 10,
+          "total_energy": 20,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.01,
+            "time_cost": 0.25,
+            "energy_cost": 0.2
+          }
+        }
+      }
+    },
+    {
+      "sequence": 12,
+      "tick": 2,
+      "kind": "BID_SENT",
+      "actor": "team_1",
+      "text": "P-02: U=0.589, energy=22",
+      "data": {
+        "task_id": "P-02",
+        "estimate": {
+          "utility": 0.58875,
+          "estimated_ticks": 11,
+          "total_energy": 22,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.02,
+            "time_cost": 0.275,
+            "energy_cost": 0.22
+          }
+        }
+      }
+    },
+    {
+      "sequence": 13,
+      "tick": 2,
+      "kind": "BID_SENT",
+      "actor": "team_2",
+      "text": "P-02: U=0.589, energy=22",
+      "data": {
+        "task_id": "P-02",
+        "estimate": {
+          "utility": 0.58875,
+          "estimated_ticks": 11,
+          "total_energy": 22,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.02,
+            "time_cost": 0.275,
+            "energy_cost": 0.22
+          }
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "tick": 8,
+      "kind": "AWARD_SELECTED",
+      "actor": "power_op",
+      "text": "P-01 -> team_1; utility=0.594",
+      "data": {
+        "task_id": "P-01",
+        "team_id": "team_1",
+        "bid": {
+          "task_id": "P-01",
+          "epoch": 1,
+          "auction_id": "power_op-auction-1",
+          "valid_until": 11,
+          "utility": 0.5935,
+          "estimated_ticks": 10,
+          "total_energy": 20,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.01,
+            "time_cost": 0.25,
+            "energy_cost": 0.2
+          }
+        }
+      }
+    },
+    {
+      "sequence": 15,
+      "tick": 8,
+      "kind": "AWARD_SELECTED",
+      "actor": "power_op",
+      "text": "P-02 -> team_2; utility=0.589",
+      "data": {
+        "task_id": "P-02",
+        "team_id": "team_2",
+        "bid": {
+          "task_id": "P-02",
+          "epoch": 1,
+          "auction_id": "power_op-auction-2",
+          "valid_until": 11,
+          "utility": 0.58875,
+          "estimated_ticks": 11,
+          "total_energy": 22,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.02,
+            "time_cost": 0.275,
+            "energy_cost": 0.22
+          }
+        }
+      }
+    },
+    {
+      "sequence": 16,
+      "tick": 8,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "power_op",
+      "text": "P-01, epoch=1, skill=electrical",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 17,
+      "tick": 8,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "power_op",
+      "text": "P-02, epoch=1, skill=electrical",
+      "data": {
+        "task_id": "P-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 18,
+      "tick": 9,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_1",
+      "text": "Accepted P-01",
+      "data": {
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 19,
+      "tick": 9,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_2",
+      "text": "Accepted P-02",
+      "data": {
+        "task_id": "P-02"
+      }
+    },
+    {
+      "sequence": 20,
+      "tick": 10,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "P-01 reserved for team_1",
+      "data": {
+        "task_id": "P-01",
+        "reservation_id": "res-00001"
+      }
+    },
+    {
+      "sequence": 21,
+      "tick": 10,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "P-02 reserved for team_2",
+      "data": {
+        "task_id": "P-02",
+        "reservation_id": "res-00002"
+      }
+    },
+    {
+      "sequence": 22,
+      "tick": 12,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "power_op",
+      "text": "P-01 -> team_1; epoch=1",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "team_id": "team_1"
+      }
+    },
+    {
+      "sequence": 23,
+      "tick": 12,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "power_op",
+      "text": "P-02 -> team_2; epoch=1",
+      "data": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "team_id": "team_2"
+      }
+    },
+    {
+      "sequence": 24,
+      "tick": 13,
+      "kind": "PART_PICKED_UP",
+      "actor": "team_1",
+      "text": "P-01: quantity=1",
+      "data": {
+        "task_id": "P-01",
+        "quantity": 1
+      }
+    },
+    {
+      "sequence": 25,
+      "tick": 13,
+      "kind": "PART_PICKED_UP",
+      "actor": "team_2",
+      "text": "P-02: quantity=1",
+      "data": {
+        "task_id": "P-02",
+        "quantity": 1
+      }
+    },
+    {
+      "sequence": 26,
+      "tick": 16,
+      "kind": "ARRIVED",
+      "actor": "team_1",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 27,
+      "tick": 16,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 28,
+      "tick": 18,
+      "kind": "ARRIVED",
+      "actor": "team_1",
+      "text": "At P1",
+      "data": {
+        "node": "P1"
+      }
+    },
+    {
+      "sequence": 29,
+      "tick": 18,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At B",
+      "data": {
+        "node": "B"
+      }
+    },
+    {
+      "sequence": 30,
+      "tick": 19,
+      "kind": "PART_CONSUMED",
+      "actor": "team_1",
+      "text": "P-01: one electrical part",
+      "data": {
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 31,
+      "tick": 19,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_1",
+      "text": "P-01: progress 0/6",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "services": {
+          "power": false,
+          "water": false,
+          "telecom": false
+        }
+      }
+    },
+    {
+      "sequence": 32,
+      "tick": 20,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At P2",
+      "data": {
+        "node": "P2"
+      }
+    },
+    {
+      "sequence": 33,
+      "tick": 21,
+      "kind": "FAILURE_INJECTED",
+      "actor": "environment",
+      "text": "team_1 failed; lease is NOT revoked immediately",
+      "data": {
+        "team_id": "team_1",
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 34,
+      "tick": 21,
+      "kind": "TEAM_OFFLINE",
+      "actor": "team_1",
+      "text": "Simulated team failure; no heartbeat or actions",
+      "data": {}
+    },
+    {
+      "sequence": 35,
+      "tick": 21,
+      "kind": "PART_CONSUMED",
+      "actor": "team_2",
+      "text": "P-02: one electrical part",
+      "data": {
+        "task_id": "P-02"
+      }
+    },
+    {
+      "sequence": 36,
+      "tick": 21,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_2",
+      "text": "P-02: progress 0/5",
+      "data": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "services": {
+          "power": false,
+          "water": false,
+          "telecom": false
+        }
+      }
+    },
+    {
+      "sequence": 37,
+      "tick": 25,
+      "kind": "TASK_COMPLETED",
+      "actor": "team_2",
+      "text": "P-02 completed",
+      "data": {
+        "task_id": "P-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 38,
+      "tick": 27,
+      "kind": "REPORT_RECEIVED",
+      "actor": "power_op",
+      "text": "Completion report for P-02",
+      "data": {
+        "task_id": "P-02"
+      }
+    },
+    {
+      "sequence": 39,
+      "tick": 27,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At B",
+      "data": {
+        "node": "B"
+      }
+    },
+    {
+      "sequence": 40,
+      "tick": 29,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 41,
+      "tick": 31,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 42,
+      "tick": 32,
+      "kind": "TASK_REOPENED",
+      "actor": "clock",
+      "text": "P-01: Lease/handshake timeout; new epoch=2",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "previous_team": "team_1"
+      }
+    },
+    {
+      "sequence": 43,
+      "tick": 32,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "power_op",
+      "text": "P-01, epoch=2, skill=electrical",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 2
+      }
+    },
+    {
+      "sequence": 44,
+      "tick": 32,
+      "kind": "TEAM_IDLE",
+      "actor": "team_2",
+      "text": "At depot and available",
+      "data": {}
+    },
+    {
+      "sequence": 45,
+      "tick": 33,
+      "kind": "BID_SENT",
+      "actor": "team_2",
+      "text": "P-01: U=0.637, energy=16",
+      "data": {
+        "task_id": "P-01",
+        "estimate": {
+          "utility": 0.637,
+          "estimated_ticks": 8,
+          "total_energy": 16,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.33,
+            "time_cost": 0.2,
+            "energy_cost": 0.16
+          }
+        }
+      }
+    },
+    {
+      "sequence": 46,
+      "tick": 40,
+      "kind": "AWARD_SELECTED",
+      "actor": "power_op",
+      "text": "P-01 -> team_2; utility=0.637",
+      "data": {
+        "task_id": "P-01",
+        "team_id": "team_2",
+        "bid": {
+          "task_id": "P-01",
+          "epoch": 2,
+          "auction_id": "power_op-auction-5",
+          "valid_until": 43,
+          "utility": 0.637,
+          "estimated_ticks": 8,
+          "total_energy": 16,
+          "components": {
+            "benefit": 1.0,
+            "dependency_gain": 1.0,
+            "age": 0.33,
+            "time_cost": 0.2,
+            "energy_cost": 0.16
+          }
+        }
+      }
+    },
+    {
+      "sequence": 47,
+      "tick": 40,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "power_op",
+      "text": "P-01, epoch=2, skill=electrical",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 2
+      }
+    },
+    {
+      "sequence": 48,
+      "tick": 41,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_2",
+      "text": "Accepted P-01",
+      "data": {
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 49,
+      "tick": 42,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "P-01 reserved for team_2",
+      "data": {
+        "task_id": "P-01",
+        "reservation_id": "res-00003"
+      }
+    },
+    {
+      "sequence": 50,
+      "tick": 44,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "power_op",
+      "text": "P-01 -> team_2; epoch=2",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "team_id": "team_2"
+      }
+    },
+    {
+      "sequence": 51,
+      "tick": 46,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 52,
+      "tick": 48,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At P1",
+      "data": {
+        "node": "P1"
+      }
+    },
+    {
+      "sequence": 53,
+      "tick": 49,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_2",
+      "text": "P-01: progress 2/6",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "services": {
+          "power": false,
+          "water": false,
+          "telecom": false
+        }
+      }
+    },
+    {
+      "sequence": 54,
+      "tick": 49,
+      "kind": "RECOVERY_PROGRESS",
+      "actor": "team_2",
+      "text": "P-01 making progress again",
+      "data": {
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 55,
+      "tick": 50,
+      "kind": "RETURN_INJECTED",
+      "actor": "environment",
+      "text": "team_1 enabled again",
+      "data": {}
+    },
+    {
+      "sequence": 56,
+      "tick": 50,
+      "kind": "TEAM_ONLINE",
+      "actor": "team_1",
+      "text": "Team returned; old authorization must be checked",
+      "data": {}
+    },
+    {
+      "sequence": 57,
+      "tick": 50,
+      "kind": "LOCAL_ABORT",
+      "actor": "team_1",
+      "text": "Authorization expired or superseded; old task cannot continue",
+      "data": {
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 58,
+      "tick": 51,
+      "kind": "ARRIVED",
+      "actor": "team_1",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 59,
+      "tick": 52,
+      "kind": "TASK_COMPLETED",
+      "actor": "team_2",
+      "text": "P-01 completed",
+      "data": {
+        "task_id": "P-01",
+        "epoch": 2
+      }
+    },
+    {
+      "sequence": 60,
+      "tick": 53,
+      "kind": "SERVICE_STATUS",
+      "actor": "power_op",
+      "text": "POWER is AVAILABLE",
+      "data": {
+        "available": true
+      }
+    },
+    {
+      "sequence": 61,
+      "tick": 53,
+      "kind": "ARRIVED",
+      "actor": "team_1",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 62,
+      "tick": 54,
+      "kind": "REPORT_RECEIVED",
+      "actor": "power_op",
+      "text": "Completion report for P-01",
+      "data": {
+        "task_id": "P-01"
+      }
+    },
+    {
+      "sequence": 63,
+      "tick": 54,
+      "kind": "TEAM_IDLE",
+      "actor": "team_1",
+      "text": "At depot and available",
+      "data": {}
+    },
+    {
+      "sequence": 64,
+      "tick": 54,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "telecom_op",
+      "text": "C-01, epoch=1, skill=telecom",
+      "data": {
+        "task_id": "C-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 65,
+      "tick": 54,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "telecom_op",
+      "text": "C-02, epoch=1, skill=telecom",
+      "data": {
+        "task_id": "C-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 66,
+      "tick": 54,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-01, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 67,
+      "tick": 54,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-02, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 68,
+      "tick": 54,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 69,
+      "tick": 55,
+      "kind": "BID_SENT",
+      "actor": "team_3",
+      "text": "W-02: U=0.153, energy=18",
+      "data": {
+        "task_id": "W-02",
+        "estimate": {
+          "utility": 0.15325,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.55,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 70,
+      "tick": 55,
+      "kind": "BID_SENT",
+      "actor": "team_4",
+      "text": "W-02: U=0.153, energy=18",
+      "data": {
+        "task_id": "W-02",
+        "estimate": {
+          "utility": 0.15325,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.55,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 71,
+      "tick": 56,
+      "kind": "BID_SENT",
+      "actor": "team_3",
+      "text": "W-01: U=0.131, energy=26",
+      "data": {
+        "task_id": "W-01",
+        "estimate": {
+          "utility": 0.13125,
+          "estimated_ticks": 13,
+          "total_energy": 26,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.56,
+            "time_cost": 0.325,
+            "energy_cost": 0.26
+          }
+        }
+      }
+    },
+    {
+      "sequence": 72,
+      "tick": 56,
+      "kind": "BID_SENT",
+      "actor": "team_4",
+      "text": "W-01: U=0.131, energy=26",
+      "data": {
+        "task_id": "W-01",
+        "estimate": {
+          "utility": 0.13125,
+          "estimated_ticks": 13,
+          "total_energy": 26,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.56,
+            "time_cost": 0.325,
+            "energy_cost": 0.26
+          }
+        }
+      }
+    },
+    {
+      "sequence": 73,
+      "tick": 56,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 74,
+      "tick": 57,
+      "kind": "TEAM_IDLE",
+      "actor": "team_2",
+      "text": "At depot and available",
+      "data": {}
+    },
+    {
+      "sequence": 75,
+      "tick": 57,
+      "kind": "BID_SENT",
+      "actor": "team_2",
+      "text": "C-02: U=0.118, energy=18",
+      "data": {
+        "task_id": "C-02",
+        "estimate": {
+          "utility": 0.11775,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.25,
+            "dependency_gain": 0.0,
+            "age": 0.57,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 76,
+      "tick": 57,
+      "kind": "BID_SENT",
+      "actor": "team_4",
+      "text": "C-02: U=0.118, energy=18",
+      "data": {
+        "task_id": "C-02",
+        "estimate": {
+          "utility": 0.11775,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.25,
+            "dependency_gain": 0.0,
+            "age": 0.57,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 77,
+      "tick": 58,
+      "kind": "BID_SENT",
+      "actor": "team_2",
+      "text": "C-01: U=0.107, energy=22",
+      "data": {
+        "task_id": "C-01",
+        "estimate": {
+          "utility": 0.10725,
+          "estimated_ticks": 11,
+          "total_energy": 22,
+          "components": {
+            "benefit": 0.25,
+            "dependency_gain": 0.0,
+            "age": 0.58,
+            "time_cost": 0.275,
+            "energy_cost": 0.22
+          }
+        }
+      }
+    },
+    {
+      "sequence": 78,
+      "tick": 58,
+      "kind": "BID_SENT",
+      "actor": "team_4",
+      "text": "C-01: U=0.107, energy=22",
+      "data": {
+        "task_id": "C-01",
+        "estimate": {
+          "utility": 0.10725,
+          "estimated_ticks": 11,
+          "total_energy": 22,
+          "components": {
+            "benefit": 0.25,
+            "dependency_gain": 0.0,
+            "age": 0.58,
+            "time_cost": 0.275,
+            "energy_cost": 0.22
+          }
+        }
+      }
+    },
+    {
+      "sequence": 79,
+      "tick": 62,
+      "kind": "AWARD_SELECTED",
+      "actor": "telecom_op",
+      "text": "C-01 -> team_2; utility=0.107",
+      "data": {
+        "task_id": "C-01",
+        "team_id": "team_2",
+        "bid": {
+          "task_id": "C-01",
+          "epoch": 1,
+          "auction_id": "telecom_op-auction-1",
+          "valid_until": 65,
+          "utility": 0.10725,
+          "estimated_ticks": 11,
+          "total_energy": 22,
+          "components": {
+            "benefit": 0.25,
+            "dependency_gain": 0.0,
+            "age": 0.58,
+            "time_cost": 0.275,
+            "energy_cost": 0.22
+          }
+        }
+      }
+    },
+    {
+      "sequence": 80,
+      "tick": 62,
+      "kind": "AWARD_SELECTED",
+      "actor": "telecom_op",
+      "text": "C-02 -> team_4; utility=0.118",
+      "data": {
+        "task_id": "C-02",
+        "team_id": "team_4",
+        "bid": {
+          "task_id": "C-02",
+          "epoch": 1,
+          "auction_id": "telecom_op-auction-2",
+          "valid_until": 65,
+          "utility": 0.11775,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.25,
+            "dependency_gain": 0.0,
+            "age": 0.57,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 81,
+      "tick": 62,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "telecom_op",
+      "text": "C-01, epoch=1, skill=telecom",
+      "data": {
+        "task_id": "C-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 82,
+      "tick": 62,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "telecom_op",
+      "text": "C-02, epoch=1, skill=telecom",
+      "data": {
+        "task_id": "C-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 83,
+      "tick": 62,
+      "kind": "AWARD_SELECTED",
+      "actor": "water_op",
+      "text": "W-01 -> team_3; utility=0.131",
+      "data": {
+        "task_id": "W-01",
+        "team_id": "team_3",
+        "bid": {
+          "task_id": "W-01",
+          "epoch": 1,
+          "auction_id": "water_op-auction-1",
+          "valid_until": 65,
+          "utility": 0.13125,
+          "estimated_ticks": 13,
+          "total_energy": 26,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.56,
+            "time_cost": 0.325,
+            "energy_cost": 0.26
+          }
+        }
+      }
+    },
+    {
+      "sequence": 84,
+      "tick": 62,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-01, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 85,
+      "tick": 63,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_2",
+      "text": "Accepted C-01",
+      "data": {
+        "task_id": "C-01"
+      }
+    },
+    {
+      "sequence": 86,
+      "tick": 63,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_3",
+      "text": "Accepted W-01",
+      "data": {
+        "task_id": "W-01"
+      }
+    },
+    {
+      "sequence": 87,
+      "tick": 63,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_4",
+      "text": "Accepted C-02",
+      "data": {
+        "task_id": "C-02"
+      }
+    },
+    {
+      "sequence": 88,
+      "tick": 64,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "C-01 reserved for team_2",
+      "data": {
+        "task_id": "C-01",
+        "reservation_id": "res-00004"
+      }
+    },
+    {
+      "sequence": 89,
+      "tick": 64,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "W-01 reserved for team_3",
+      "data": {
+        "task_id": "W-01",
+        "reservation_id": "res-00005"
+      }
+    },
+    {
+      "sequence": 90,
+      "tick": 64,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "C-02 reserved for team_4",
+      "data": {
+        "task_id": "C-02",
+        "reservation_id": "res-00006"
+      }
+    },
+    {
+      "sequence": 91,
+      "tick": 65,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-02, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 92,
+      "tick": 66,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "telecom_op",
+      "text": "C-01 -> team_2; epoch=1",
+      "data": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "team_id": "team_2"
+      }
+    },
+    {
+      "sequence": 93,
+      "tick": 66,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "telecom_op",
+      "text": "C-02 -> team_4; epoch=1",
+      "data": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "team_id": "team_4"
+      }
+    },
+    {
+      "sequence": 94,
+      "tick": 66,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "water_op",
+      "text": "W-01 -> team_3; epoch=1",
+      "data": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "team_id": "team_3"
+      }
+    },
+    {
+      "sequence": 95,
+      "tick": 67,
+      "kind": "PART_PICKED_UP",
+      "actor": "team_2",
+      "text": "C-01: quantity=1",
+      "data": {
+        "task_id": "C-01",
+        "quantity": 1
+      }
+    },
+    {
+      "sequence": 96,
+      "tick": 67,
+      "kind": "PART_PICKED_UP",
+      "actor": "team_3",
+      "text": "W-01: quantity=1",
+      "data": {
+        "task_id": "W-01",
+        "quantity": 1
+      }
+    },
+    {
+      "sequence": 97,
+      "tick": 67,
+      "kind": "PART_PICKED_UP",
+      "actor": "team_4",
+      "text": "C-02: quantity=1",
+      "data": {
+        "task_id": "C-02",
+        "quantity": 1
+      }
+    },
+    {
+      "sequence": 98,
+      "tick": 70,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 99,
+      "tick": 70,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 100,
+      "tick": 70,
+      "kind": "ARRIVED",
+      "actor": "team_4",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 101,
+      "tick": 72,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At B",
+      "data": {
+        "node": "B"
+      }
+    },
+    {
+      "sequence": 102,
+      "tick": 72,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At B",
+      "data": {
+        "node": "B"
+      }
+    },
+    {
+      "sequence": 103,
+      "tick": 73,
+      "kind": "ARRIVED",
+      "actor": "team_4",
+      "text": "At C2",
+      "data": {
+        "node": "C2"
+      }
+    },
+    {
+      "sequence": 104,
+      "tick": 74,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At C1",
+      "data": {
+        "node": "C1"
+      }
+    },
+    {
+      "sequence": 105,
+      "tick": 74,
+      "kind": "PART_CONSUMED",
+      "actor": "team_4",
+      "text": "C-02: one telecom part",
+      "data": {
+        "task_id": "C-02"
+      }
+    },
+    {
+      "sequence": 106,
+      "tick": 74,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_4",
+      "text": "C-02: progress 0/4",
+      "data": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "services": {
+          "power": true,
+          "water": false,
+          "telecom": false
+        }
+      }
+    },
+    {
+      "sequence": 107,
+      "tick": 75,
+      "kind": "PART_CONSUMED",
+      "actor": "team_2",
+      "text": "C-01: one telecom part",
+      "data": {
+        "task_id": "C-01"
+      }
+    },
+    {
+      "sequence": 108,
+      "tick": 75,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_2",
+      "text": "C-01: progress 0/5",
+      "data": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "services": {
+          "power": true,
+          "water": false,
+          "telecom": false
+        }
+      }
+    },
+    {
+      "sequence": 109,
+      "tick": 75,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At W1",
+      "data": {
+        "node": "W1"
+      }
+    },
+    {
+      "sequence": 110,
+      "tick": 76,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-02, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 111,
+      "tick": 76,
+      "kind": "PART_CONSUMED",
+      "actor": "team_3",
+      "text": "W-01: one mechanical part",
+      "data": {
+        "task_id": "W-01"
+      }
+    },
+    {
+      "sequence": 112,
+      "tick": 76,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_3",
+      "text": "W-01: progress 0/6",
+      "data": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "services": {
+          "power": true,
+          "water": false,
+          "telecom": false
+        }
+      }
+    },
+    {
+      "sequence": 113,
+      "tick": 77,
+      "kind": "TASK_COMPLETED",
+      "actor": "team_4",
+      "text": "C-02 completed",
+      "data": {
+        "task_id": "C-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 114,
+      "tick": 79,
+      "kind": "REPORT_RECEIVED",
+      "actor": "telecom_op",
+      "text": "Completion report for C-02",
+      "data": {
+        "task_id": "C-02"
+      }
+    },
+    {
+      "sequence": 115,
+      "tick": 79,
+      "kind": "TASK_COMPLETED",
+      "actor": "team_2",
+      "text": "C-01 completed",
+      "data": {
+        "task_id": "C-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 116,
+      "tick": 80,
+      "kind": "SERVICE_STATUS",
+      "actor": "telecom_op",
+      "text": "TELECOM is AVAILABLE",
+      "data": {
+        "available": true
+      }
+    },
+    {
+      "sequence": 117,
+      "tick": 80,
+      "kind": "ARRIVED",
+      "actor": "team_4",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 118,
+      "tick": 81,
+      "kind": "REPORT_RECEIVED",
+      "actor": "telecom_op",
+      "text": "Completion report for C-01",
+      "data": {
+        "task_id": "C-01"
+      }
+    },
+    {
+      "sequence": 119,
+      "tick": 81,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At B",
+      "data": {
+        "node": "B"
+      }
+    },
+    {
+      "sequence": 120,
+      "tick": 81,
+      "kind": "TASK_COMPLETED",
+      "actor": "team_3",
+      "text": "W-01 completed",
+      "data": {
+        "task_id": "W-01",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 121,
+      "tick": 82,
+      "kind": "ARRIVED",
+      "actor": "team_4",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 122,
+      "tick": 83,
+      "kind": "TEAM_IDLE",
+      "actor": "team_4",
+      "text": "At depot and available",
+      "data": {}
+    },
+    {
+      "sequence": 123,
+      "tick": 83,
+      "kind": "REPORT_RECEIVED",
+      "actor": "water_op",
+      "text": "Completion report for W-01",
+      "data": {
+        "task_id": "W-01"
+      }
+    },
+    {
+      "sequence": 124,
+      "tick": 83,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 125,
+      "tick": 84,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At B",
+      "data": {
+        "node": "B"
+      }
+    },
+    {
+      "sequence": 126,
+      "tick": 85,
+      "kind": "ARRIVED",
+      "actor": "team_2",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 127,
+      "tick": 86,
+      "kind": "TEAM_IDLE",
+      "actor": "team_2",
+      "text": "At depot and available",
+      "data": {}
+    },
+    {
+      "sequence": 128,
+      "tick": 86,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 129,
+      "tick": 87,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-02, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 130,
+      "tick": 88,
+      "kind": "BID_SENT",
+      "actor": "team_4",
+      "text": "W-02: U=0.186, energy=18",
+      "data": {
+        "task_id": "W-02",
+        "estimate": {
+          "utility": 0.18625,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.88,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 131,
+      "tick": 88,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 132,
+      "tick": 89,
+      "kind": "TEAM_IDLE",
+      "actor": "team_3",
+      "text": "At depot and available",
+      "data": {}
+    },
+    {
+      "sequence": 133,
+      "tick": 89,
+      "kind": "BID_SENT",
+      "actor": "team_3",
+      "text": "W-02: U=0.187, energy=18",
+      "data": {
+        "task_id": "W-02",
+        "estimate": {
+          "utility": 0.18725,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.89,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 134,
+      "tick": 95,
+      "kind": "AWARD_SELECTED",
+      "actor": "water_op",
+      "text": "W-02 -> team_3; utility=0.187",
+      "data": {
+        "task_id": "W-02",
+        "team_id": "team_3",
+        "bid": {
+          "task_id": "W-02",
+          "epoch": 1,
+          "auction_id": "water_op-auction-6",
+          "valid_until": 98,
+          "utility": 0.18725,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.89,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 135,
+      "tick": 95,
+      "kind": "TASK_ANNOUNCED",
+      "actor": "water_op",
+      "text": "W-02, epoch=1, skill=mechanical",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 136,
+      "tick": 96,
+      "kind": "AWARD_ACCEPTED",
+      "actor": "team_3",
+      "text": "Accepted W-02",
+      "data": {
+        "task_id": "W-02"
+      }
+    },
+    {
+      "sequence": 137,
+      "tick": 96,
+      "kind": "BID_SENT",
+      "actor": "team_4",
+      "text": "W-02: U=0.194, energy=18",
+      "data": {
+        "task_id": "W-02",
+        "estimate": {
+          "utility": 0.19425,
+          "estimated_ticks": 9,
+          "total_energy": 18,
+          "components": {
+            "benefit": 0.3333333333333333,
+            "dependency_gain": 0.0,
+            "age": 0.96,
+            "time_cost": 0.225,
+            "energy_cost": 0.18
+          }
+        }
+      }
+    },
+    {
+      "sequence": 138,
+      "tick": 97,
+      "kind": "RESOURCE_RESERVED",
+      "actor": "depot",
+      "text": "W-02 reserved for team_3",
+      "data": {
+        "task_id": "W-02",
+        "reservation_id": "res-00007"
+      }
+    },
+    {
+      "sequence": 139,
+      "tick": 99,
+      "kind": "ASSIGNMENT_COMMITTED",
+      "actor": "water_op",
+      "text": "W-02 -> team_3; epoch=1",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "team_id": "team_3"
+      }
+    },
+    {
+      "sequence": 140,
+      "tick": 100,
+      "kind": "PART_PICKED_UP",
+      "actor": "team_3",
+      "text": "W-02: quantity=1",
+      "data": {
+        "task_id": "W-02",
+        "quantity": 1
+      }
+    },
+    {
+      "sequence": 141,
+      "tick": 103,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 142,
+      "tick": 106,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At W2",
+      "data": {
+        "node": "W2"
+      }
+    },
+    {
+      "sequence": 143,
+      "tick": 107,
+      "kind": "PART_CONSUMED",
+      "actor": "team_3",
+      "text": "W-02: one mechanical part",
+      "data": {
+        "task_id": "W-02"
+      }
+    },
+    {
+      "sequence": 144,
+      "tick": 107,
+      "kind": "REPAIR_STARTED",
+      "actor": "team_3",
+      "text": "W-02: progress 0/4",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "services": {
+          "power": true,
+          "water": false,
+          "telecom": true
+        }
+      }
+    },
+    {
+      "sequence": 145,
+      "tick": 110,
+      "kind": "TASK_COMPLETED",
+      "actor": "team_3",
+      "text": "W-02 completed",
+      "data": {
+        "task_id": "W-02",
+        "epoch": 1
+      }
+    },
+    {
+      "sequence": 146,
+      "tick": 111,
+      "kind": "SERVICE_STATUS",
+      "actor": "water_op",
+      "text": "WATER is AVAILABLE",
+      "data": {
+        "available": true
+      }
+    },
+    {
+      "sequence": 147,
+      "tick": 112,
+      "kind": "REPORT_RECEIVED",
+      "actor": "water_op",
+      "text": "Completion report for W-02",
+      "data": {
+        "task_id": "W-02"
+      }
+    },
+    {
+      "sequence": 148,
+      "tick": 113,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At A",
+      "data": {
+        "node": "A"
+      }
+    },
+    {
+      "sequence": 149,
+      "tick": 115,
+      "kind": "ARRIVED",
+      "actor": "team_3",
+      "text": "At D",
+      "data": {
+        "node": "D"
+      }
+    },
+    {
+      "sequence": 150,
+      "tick": 116,
+      "kind": "TEAM_IDLE",
+      "actor": "team_3",
+      "text": "At depot and available",
+      "data": {}
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-000001",
+      "sender": "power_op",
+      "receiver": "water_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 0,
+      "payload": {
+        "service": "power",
+        "available": false
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000002",
+      "sender": "power_op",
+      "receiver": "telecom_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 0,
+      "payload": {
+        "service": "power",
+        "available": false
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000003",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-1",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000004",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-1",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000005",
+      "sender": "power_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-1",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000006",
+      "sender": "power_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-1",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000007",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-2",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000008",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-2",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000009",
+      "sender": "power_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-2",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000010",
+      "sender": "power_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 0,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-2",
+        "close_tick": 7
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000011",
+      "sender": "telecom_op",
+      "receiver": "power_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 0,
+      "payload": {
+        "service": "telecom",
+        "available": false
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000012",
+      "sender": "telecom_op",
+      "receiver": "water_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 0,
+      "payload": {
+        "service": "telecom",
+        "available": false
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000013",
+      "sender": "water_op",
+      "receiver": "power_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 0,
+      "payload": {
+        "service": "water",
+        "available": false
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000014",
+      "sender": "water_op",
+      "receiver": "telecom_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 0,
+      "payload": {
+        "service": "water",
+        "available": false
+      },
+      "deliver_tick": 1
+    },
+    {
+      "id": "msg-000015",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "BID",
+      "sent_tick": 1,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-1",
+        "valid_until": 11,
+        "utility": 0.5935,
+        "estimated_ticks": 10,
+        "total_energy": 20,
+        "components": {
+          "benefit": 1.0,
+          "dependency_gain": 1.0,
+          "age": 0.01,
+          "time_cost": 0.25,
+          "energy_cost": 0.2
+        }
+      },
+      "deliver_tick": 2
+    },
+    {
+      "id": "msg-000016",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "BID",
+      "sent_tick": 1,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-1",
+        "valid_until": 11,
+        "utility": 0.5935,
+        "estimated_ticks": 10,
+        "total_energy": 20,
+        "components": {
+          "benefit": 1.0,
+          "dependency_gain": 1.0,
+          "age": 0.01,
+          "time_cost": 0.25,
+          "energy_cost": 0.2
+        }
+      },
+      "deliver_tick": 2
+    },
+    {
+      "id": "msg-000017",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "BID",
+      "sent_tick": 2,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-2",
+        "valid_until": 11,
+        "utility": 0.58875,
+        "estimated_ticks": 11,
+        "total_energy": 22,
+        "components": {
+          "benefit": 1.0,
+          "dependency_gain": 1.0,
+          "age": 0.02,
+          "time_cost": 0.275,
+          "energy_cost": 0.22
+        }
+      },
+      "deliver_tick": 3
+    },
+    {
+      "id": "msg-000018",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "BID",
+      "sent_tick": 2,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-2",
+        "valid_until": 11,
+        "utility": 0.58875,
+        "estimated_ticks": 11,
+        "total_energy": 22,
+        "components": {
+          "benefit": 1.0,
+          "dependency_gain": 1.0,
+          "age": 0.02,
+          "time_cost": 0.275,
+          "energy_cost": 0.22
+        }
+      },
+      "deliver_tick": 3
+    },
+    {
+      "id": "msg-000019",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "AWARD",
+      "sent_tick": 8,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "power_op-auction-1"
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000020",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "AWARD",
+      "sent_tick": 8,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "power_op-auction-2"
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000021",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-3",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000022",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-3",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000023",
+      "sender": "power_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-3",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000024",
+      "sender": "power_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 1,
+        "auction_id": "power_op-auction-3",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000025",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-4",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000026",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-4",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000027",
+      "sender": "power_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-4",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000028",
+      "sender": "power_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 8,
+      "payload": {
+        "task": {
+          "id": "P-02",
+          "service": "power",
+          "node": "P2",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 5,
+          "benefit": 240,
+          "priority": 9,
+          "prerequisites": [],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-02",
+        "epoch": 1,
+        "auction_id": "power_op-auction-4",
+        "close_tick": 15
+      },
+      "deliver_tick": 9
+    },
+    {
+      "id": "msg-000029",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "ACCEPT",
+      "sent_tick": 9,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 10
+    },
+    {
+      "id": "msg-000030",
+      "sender": "team_1",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 9,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 10
+    },
+    {
+      "id": "msg-000031",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "ACCEPT",
+      "sent_tick": 9,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 10
+    },
+    {
+      "id": "msg-000032",
+      "sender": "team_2",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 9,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 10
+    },
+    {
+      "id": "msg-000033",
+      "sender": "depot",
+      "receiver": "team_1",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 10,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "reservation_id": "res-00001"
+      },
+      "deliver_tick": 11
+    },
+    {
+      "id": "msg-000034",
+      "sender": "depot",
+      "receiver": "team_2",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 10,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "reservation_id": "res-00002"
+      },
+      "deliver_tick": 11
+    },
+    {
+      "id": "msg-000035",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "COMMIT",
+      "sent_tick": 11,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "reservation_id": "res-00001"
+      },
+      "deliver_tick": 12
+    },
+    {
+      "id": "msg-000036",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "COMMIT",
+      "sent_tick": 11,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "reservation_id": "res-00002"
+      },
+      "deliver_tick": 12
+    },
+    {
+      "id": "msg-000037",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "START",
+      "sent_tick": 12,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "reservation_id": "res-00001"
+      },
+      "deliver_tick": 13
+    },
+    {
+      "id": "msg-000038",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "START",
+      "sent_tick": 12,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1,
+        "reservation_id": "res-00002"
+      },
+      "deliver_tick": 13
+    },
+    {
+      "id": "msg-000039",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 12,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 13
+    },
+    {
+      "id": "msg-000040",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 12,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 13
+    },
+    {
+      "id": "msg-000041",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 14,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 15
+    },
+    {
+      "id": "msg-000042",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 14,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 15
+    },
+    {
+      "id": "msg-000043",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 16,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 17
+    },
+    {
+      "id": "msg-000044",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 16,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 17
+    },
+    {
+      "id": "msg-000045",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 18,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 19
+    },
+    {
+      "id": "msg-000046",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 18,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 19
+    },
+    {
+      "id": "msg-000047",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 20,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1
+      },
+      "deliver_tick": 21
+    },
+    {
+      "id": "msg-000048",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 20,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 21
+    },
+    {
+      "id": "msg-000049",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 22,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 23
+    },
+    {
+      "id": "msg-000050",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 24,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 25
+    },
+    {
+      "id": "msg-000051",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "COMPLETED",
+      "sent_tick": 26,
+      "payload": {
+        "task_id": "P-02",
+        "epoch": 1
+      },
+      "deliver_tick": 27
+    },
+    {
+      "id": "msg-000052",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 32,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-5",
+        "close_tick": 39
+      },
+      "deliver_tick": 33
+    },
+    {
+      "id": "msg-000053",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 32,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-5",
+        "close_tick": 39
+      },
+      "deliver_tick": 33
+    },
+    {
+      "id": "msg-000054",
+      "sender": "power_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 32,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-5",
+        "close_tick": 39
+      },
+      "deliver_tick": 33
+    },
+    {
+      "id": "msg-000055",
+      "sender": "power_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 32,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-5",
+        "close_tick": 39
+      },
+      "deliver_tick": 33
+    },
+    {
+      "id": "msg-000056",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "BID",
+      "sent_tick": 33,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-5",
+        "valid_until": 43,
+        "utility": 0.637,
+        "estimated_ticks": 8,
+        "total_energy": 16,
+        "components": {
+          "benefit": 1.0,
+          "dependency_gain": 1.0,
+          "age": 0.33,
+          "time_cost": 0.2,
+          "energy_cost": 0.16
+        }
+      },
+      "deliver_tick": 34
+    },
+    {
+      "id": "msg-000057",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "AWARD",
+      "sent_tick": 40,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "power_op-auction-5"
+      },
+      "deliver_tick": 41
+    },
+    {
+      "id": "msg-000058",
+      "sender": "power_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 40,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-6",
+        "close_tick": 47
+      },
+      "deliver_tick": 41
+    },
+    {
+      "id": "msg-000059",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 40,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-6",
+        "close_tick": 47
+      },
+      "deliver_tick": 41
+    },
+    {
+      "id": "msg-000060",
+      "sender": "power_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 40,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-6",
+        "close_tick": 47
+      },
+      "deliver_tick": 41
+    },
+    {
+      "id": "msg-000061",
+      "sender": "power_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 40,
+      "payload": {
+        "task": {
+          "id": "P-01",
+          "service": "power",
+          "node": "P1",
+          "skill": "electrical",
+          "part": "electrical",
+          "duration": 6,
+          "benefit": 240,
+          "priority": 10,
+          "prerequisites": [],
+          "epoch": 2,
+          "state": "OPEN",
+          "progress": 2,
+          "part_consumed": true,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "P-01",
+        "epoch": 2,
+        "auction_id": "power_op-auction-6",
+        "close_tick": 47
+      },
+      "deliver_tick": 41
+    },
+    {
+      "id": "msg-000062",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "ACCEPT",
+      "sent_tick": 41,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 42
+    },
+    {
+      "id": "msg-000063",
+      "sender": "team_2",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 41,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 42
+    },
+    {
+      "id": "msg-000064",
+      "sender": "depot",
+      "receiver": "team_2",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 42,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "reservation_id": "res-00003"
+      },
+      "deliver_tick": 43
+    },
+    {
+      "id": "msg-000065",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "COMMIT",
+      "sent_tick": 43,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "reservation_id": "res-00003"
+      },
+      "deliver_tick": 44
+    },
+    {
+      "id": "msg-000066",
+      "sender": "power_op",
+      "receiver": "team_2",
+      "kind": "START",
+      "sent_tick": 44,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2,
+        "reservation_id": "res-00003"
+      },
+      "deliver_tick": 45
+    },
+    {
+      "id": "msg-000067",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 44,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 45
+    },
+    {
+      "id": "msg-000068",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 46,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 47
+    },
+    {
+      "id": "msg-000069",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 48,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 49
+    },
+    {
+      "id": "msg-000070",
+      "sender": "team_1",
+      "receiver": "power_op",
+      "kind": "REJECT",
+      "sent_tick": 50,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 1,
+        "reason": "Authorization expired or superseded; old task cannot continue"
+      },
+      "deliver_tick": 51
+    },
+    {
+      "id": "msg-000071",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 50,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 51
+    },
+    {
+      "id": "msg-000072",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 52,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 53
+    },
+    {
+      "id": "msg-000073",
+      "sender": "power_op",
+      "receiver": "water_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 53,
+      "payload": {
+        "service": "power",
+        "available": true
+      },
+      "deliver_tick": 54
+    },
+    {
+      "id": "msg-000074",
+      "sender": "power_op",
+      "receiver": "telecom_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 53,
+      "payload": {
+        "service": "power",
+        "available": true
+      },
+      "deliver_tick": 54
+    },
+    {
+      "id": "msg-000075",
+      "sender": "team_2",
+      "receiver": "power_op",
+      "kind": "COMPLETED",
+      "sent_tick": 53,
+      "payload": {
+        "task_id": "P-01",
+        "epoch": 2
+      },
+      "deliver_tick": 54
+    },
+    {
+      "id": "msg-000076",
+      "sender": "telecom_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000077",
+      "sender": "telecom_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000078",
+      "sender": "telecom_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000079",
+      "sender": "telecom_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000080",
+      "sender": "telecom_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000081",
+      "sender": "telecom_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000082",
+      "sender": "telecom_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000083",
+      "sender": "telecom_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000084",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000085",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000086",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000087",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-1",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000088",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000089",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000090",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000091",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 54,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-2",
+        "close_tick": 61
+      },
+      "deliver_tick": 55
+    },
+    {
+      "id": "msg-000092",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 55,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-2",
+        "valid_until": 65,
+        "utility": 0.15325,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.55,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 56
+    },
+    {
+      "id": "msg-000093",
+      "sender": "team_4",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 55,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-2",
+        "valid_until": 65,
+        "utility": 0.15325,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.55,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 56
+    },
+    {
+      "id": "msg-000094",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 56,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-1",
+        "valid_until": 65,
+        "utility": 0.13125,
+        "estimated_ticks": 13,
+        "total_energy": 26,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.56,
+          "time_cost": 0.325,
+          "energy_cost": 0.26
+        }
+      },
+      "deliver_tick": 57
+    },
+    {
+      "id": "msg-000095",
+      "sender": "team_4",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 56,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-1",
+        "valid_until": 65,
+        "utility": 0.13125,
+        "estimated_ticks": 13,
+        "total_energy": 26,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.56,
+          "time_cost": 0.325,
+          "energy_cost": 0.26
+        }
+      },
+      "deliver_tick": 57
+    },
+    {
+      "id": "msg-000096",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "BID",
+      "sent_tick": 57,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-2",
+        "valid_until": 65,
+        "utility": 0.11775,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.25,
+          "dependency_gain": 0.0,
+          "age": 0.57,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 58
+    },
+    {
+      "id": "msg-000097",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "BID",
+      "sent_tick": 57,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-2",
+        "valid_until": 65,
+        "utility": 0.11775,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.25,
+          "dependency_gain": 0.0,
+          "age": 0.57,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 58
+    },
+    {
+      "id": "msg-000098",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "BID",
+      "sent_tick": 58,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-1",
+        "valid_until": 65,
+        "utility": 0.10725,
+        "estimated_ticks": 11,
+        "total_energy": 22,
+        "components": {
+          "benefit": 0.25,
+          "dependency_gain": 0.0,
+          "age": 0.58,
+          "time_cost": 0.275,
+          "energy_cost": 0.22
+        }
+      },
+      "deliver_tick": 59
+    },
+    {
+      "id": "msg-000099",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "BID",
+      "sent_tick": 58,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-1",
+        "valid_until": 65,
+        "utility": 0.10725,
+        "estimated_ticks": 11,
+        "total_energy": 22,
+        "components": {
+          "benefit": 0.25,
+          "dependency_gain": 0.0,
+          "age": 0.58,
+          "time_cost": 0.275,
+          "energy_cost": 0.22
+        }
+      },
+      "deliver_tick": 59
+    },
+    {
+      "id": "msg-000100",
+      "sender": "telecom_op",
+      "receiver": "team_2",
+      "kind": "AWARD",
+      "sent_tick": 62,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "telecom_op-auction-1"
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000101",
+      "sender": "telecom_op",
+      "receiver": "team_4",
+      "kind": "AWARD",
+      "sent_tick": 62,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "telecom_op-auction-2"
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000102",
+      "sender": "telecom_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000103",
+      "sender": "telecom_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000104",
+      "sender": "telecom_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000105",
+      "sender": "telecom_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-01",
+          "service": "telecom",
+          "node": "C1",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 5,
+          "benefit": 60,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-01",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000106",
+      "sender": "telecom_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-4",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000107",
+      "sender": "telecom_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-4",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000108",
+      "sender": "telecom_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-4",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000109",
+      "sender": "telecom_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "C-02",
+          "service": "telecom",
+          "node": "C2",
+          "skill": "telecom",
+          "part": "telecom",
+          "duration": 4,
+          "benefit": 60,
+          "priority": 6,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "C-02",
+        "epoch": 1,
+        "auction_id": "telecom_op-auction-4",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000110",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "AWARD",
+      "sent_tick": 62,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "water_op-auction-1"
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000111",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000112",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000113",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000114",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 62,
+      "payload": {
+        "task": {
+          "id": "W-01",
+          "service": "water",
+          "node": "W1",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 6,
+          "benefit": 80,
+          "priority": 8,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-01",
+        "epoch": 1,
+        "auction_id": "water_op-auction-3",
+        "close_tick": 69
+      },
+      "deliver_tick": 63
+    },
+    {
+      "id": "msg-000115",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "ACCEPT",
+      "sent_tick": 63,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 64
+    },
+    {
+      "id": "msg-000116",
+      "sender": "team_2",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 63,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 64
+    },
+    {
+      "id": "msg-000117",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "ACCEPT",
+      "sent_tick": 63,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 64
+    },
+    {
+      "id": "msg-000118",
+      "sender": "team_3",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 63,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 64
+    },
+    {
+      "id": "msg-000119",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "ACCEPT",
+      "sent_tick": 63,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 64
+    },
+    {
+      "id": "msg-000120",
+      "sender": "team_4",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 63,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 64
+    },
+    {
+      "id": "msg-000121",
+      "sender": "depot",
+      "receiver": "team_2",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 64,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "reservation_id": "res-00004"
+      },
+      "deliver_tick": 65
+    },
+    {
+      "id": "msg-000122",
+      "sender": "depot",
+      "receiver": "team_3",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 64,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "reservation_id": "res-00005"
+      },
+      "deliver_tick": 65
+    },
+    {
+      "id": "msg-000123",
+      "sender": "depot",
+      "receiver": "team_4",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 64,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "reservation_id": "res-00006"
+      },
+      "deliver_tick": 65
+    },
+    {
+      "id": "msg-000124",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "COMMIT",
+      "sent_tick": 65,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "reservation_id": "res-00004"
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000125",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "COMMIT",
+      "sent_tick": 65,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "reservation_id": "res-00005"
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000126",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "COMMIT",
+      "sent_tick": 65,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "reservation_id": "res-00006"
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000127",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 65,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-4",
+        "close_tick": 72
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000128",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 65,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-4",
+        "close_tick": 72
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000129",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 65,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-4",
+        "close_tick": 72
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000130",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 65,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-4",
+        "close_tick": 72
+      },
+      "deliver_tick": 66
+    },
+    {
+      "id": "msg-000131",
+      "sender": "telecom_op",
+      "receiver": "team_2",
+      "kind": "START",
+      "sent_tick": 66,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1,
+        "reservation_id": "res-00004"
+      },
+      "deliver_tick": 67
+    },
+    {
+      "id": "msg-000132",
+      "sender": "telecom_op",
+      "receiver": "team_4",
+      "kind": "START",
+      "sent_tick": 66,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1,
+        "reservation_id": "res-00006"
+      },
+      "deliver_tick": 67
+    },
+    {
+      "id": "msg-000133",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "START",
+      "sent_tick": 66,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1,
+        "reservation_id": "res-00005"
+      },
+      "deliver_tick": 67
+    },
+    {
+      "id": "msg-000134",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 67,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 68
+    },
+    {
+      "id": "msg-000135",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 67,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 68
+    },
+    {
+      "id": "msg-000136",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 67,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 68
+    },
+    {
+      "id": "msg-000137",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 69,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 70
+    },
+    {
+      "id": "msg-000138",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 69,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 70
+    },
+    {
+      "id": "msg-000139",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 69,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 70
+    },
+    {
+      "id": "msg-000140",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 71,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 72
+    },
+    {
+      "id": "msg-000141",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 71,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 72
+    },
+    {
+      "id": "msg-000142",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 71,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 72
+    },
+    {
+      "id": "msg-000143",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 73,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 74
+    },
+    {
+      "id": "msg-000144",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 73,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 74
+    },
+    {
+      "id": "msg-000145",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 73,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 74
+    },
+    {
+      "id": "msg-000146",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 75,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 76
+    },
+    {
+      "id": "msg-000147",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 75,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 76
+    },
+    {
+      "id": "msg-000148",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 75,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 76
+    },
+    {
+      "id": "msg-000149",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 76,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-5",
+        "close_tick": 83
+      },
+      "deliver_tick": 77
+    },
+    {
+      "id": "msg-000150",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 76,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-5",
+        "close_tick": 83
+      },
+      "deliver_tick": 77
+    },
+    {
+      "id": "msg-000151",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 76,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-5",
+        "close_tick": 83
+      },
+      "deliver_tick": 77
+    },
+    {
+      "id": "msg-000152",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 76,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-5",
+        "close_tick": 83
+      },
+      "deliver_tick": 77
+    },
+    {
+      "id": "msg-000153",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 77,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 78
+    },
+    {
+      "id": "msg-000154",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 77,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 78
+    },
+    {
+      "id": "msg-000155",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 77,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 78
+    },
+    {
+      "id": "msg-000156",
+      "sender": "team_4",
+      "receiver": "telecom_op",
+      "kind": "COMPLETED",
+      "sent_tick": 78,
+      "payload": {
+        "task_id": "C-02",
+        "epoch": 1
+      },
+      "deliver_tick": 79
+    },
+    {
+      "id": "msg-000157",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 79,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 80
+    },
+    {
+      "id": "msg-000158",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 79,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 80
+    },
+    {
+      "id": "msg-000159",
+      "sender": "team_2",
+      "receiver": "telecom_op",
+      "kind": "COMPLETED",
+      "sent_tick": 80,
+      "payload": {
+        "task_id": "C-01",
+        "epoch": 1
+      },
+      "deliver_tick": 81
+    },
+    {
+      "id": "msg-000160",
+      "sender": "telecom_op",
+      "receiver": "power_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 80,
+      "payload": {
+        "service": "telecom",
+        "available": true
+      },
+      "deliver_tick": 81
+    },
+    {
+      "id": "msg-000161",
+      "sender": "telecom_op",
+      "receiver": "water_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 80,
+      "payload": {
+        "service": "telecom",
+        "available": true
+      },
+      "deliver_tick": 81
+    },
+    {
+      "id": "msg-000162",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 81,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 82
+    },
+    {
+      "id": "msg-000163",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "COMPLETED",
+      "sent_tick": 82,
+      "payload": {
+        "task_id": "W-01",
+        "epoch": 1
+      },
+      "deliver_tick": 83
+    },
+    {
+      "id": "msg-000164",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 87,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-6",
+        "close_tick": 94
+      },
+      "deliver_tick": 88
+    },
+    {
+      "id": "msg-000165",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 87,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-6",
+        "close_tick": 94
+      },
+      "deliver_tick": 88
+    },
+    {
+      "id": "msg-000166",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 87,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-6",
+        "close_tick": 94
+      },
+      "deliver_tick": 88
+    },
+    {
+      "id": "msg-000167",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 87,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-6",
+        "close_tick": 94
+      },
+      "deliver_tick": 88
+    },
+    {
+      "id": "msg-000168",
+      "sender": "team_4",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 88,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-6",
+        "valid_until": 98,
+        "utility": 0.18625,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.88,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 89
+    },
+    {
+      "id": "msg-000169",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 89,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-6",
+        "valid_until": 98,
+        "utility": 0.18725,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.89,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 90
+    },
+    {
+      "id": "msg-000170",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "AWARD",
+      "sent_tick": 95,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "auction_id": "water_op-auction-6"
+      },
+      "deliver_tick": 96
+    },
+    {
+      "id": "msg-000171",
+      "sender": "water_op",
+      "receiver": "team_1",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 95,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-7",
+        "close_tick": 102
+      },
+      "deliver_tick": 96
+    },
+    {
+      "id": "msg-000172",
+      "sender": "water_op",
+      "receiver": "team_2",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 95,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-7",
+        "close_tick": 102
+      },
+      "deliver_tick": 96
+    },
+    {
+      "id": "msg-000173",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 95,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-7",
+        "close_tick": 102
+      },
+      "deliver_tick": 96
+    },
+    {
+      "id": "msg-000174",
+      "sender": "water_op",
+      "receiver": "team_4",
+      "kind": "ANNOUNCEMENT",
+      "sent_tick": 95,
+      "payload": {
+        "task": {
+          "id": "W-02",
+          "service": "water",
+          "node": "W2",
+          "skill": "mechanical",
+          "part": "mechanical",
+          "duration": 4,
+          "benefit": 80,
+          "priority": 7,
+          "prerequisites": [
+            "power"
+          ],
+          "epoch": 1,
+          "state": "OPEN",
+          "progress": 0,
+          "part_consumed": false,
+          "created_tick": 0,
+          "completed_tick": null
+        },
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-7",
+        "close_tick": 102
+      },
+      "deliver_tick": 96
+    },
+    {
+      "id": "msg-000175",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "ACCEPT",
+      "sent_tick": 96,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 97
+    },
+    {
+      "id": "msg-000176",
+      "sender": "team_3",
+      "receiver": "depot",
+      "kind": "RESOURCE_REQUEST",
+      "sent_tick": 96,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 97
+    },
+    {
+      "id": "msg-000177",
+      "sender": "team_4",
+      "receiver": "water_op",
+      "kind": "BID",
+      "sent_tick": 96,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "auction_id": "water_op-auction-7",
+        "valid_until": 106,
+        "utility": 0.19425,
+        "estimated_ticks": 9,
+        "total_energy": 18,
+        "components": {
+          "benefit": 0.3333333333333333,
+          "dependency_gain": 0.0,
+          "age": 0.96,
+          "time_cost": 0.225,
+          "energy_cost": 0.18
+        }
+      },
+      "deliver_tick": 97
+    },
+    {
+      "id": "msg-000178",
+      "sender": "depot",
+      "receiver": "team_3",
+      "kind": "RESOURCE_GRANTED",
+      "sent_tick": 97,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "reservation_id": "res-00007"
+      },
+      "deliver_tick": 98
+    },
+    {
+      "id": "msg-000179",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "COMMIT",
+      "sent_tick": 98,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "reservation_id": "res-00007"
+      },
+      "deliver_tick": 99
+    },
+    {
+      "id": "msg-000180",
+      "sender": "water_op",
+      "receiver": "team_3",
+      "kind": "START",
+      "sent_tick": 99,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1,
+        "reservation_id": "res-00007"
+      },
+      "deliver_tick": 100
+    },
+    {
+      "id": "msg-000181",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 100,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 101
+    },
+    {
+      "id": "msg-000182",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 102,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 103
+    },
+    {
+      "id": "msg-000183",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 104,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 105
+    },
+    {
+      "id": "msg-000184",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 106,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 107
+    },
+    {
+      "id": "msg-000185",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 108,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 109
+    },
+    {
+      "id": "msg-000186",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "HEARTBEAT",
+      "sent_tick": 110,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 111
+    },
+    {
+      "id": "msg-000187",
+      "sender": "team_3",
+      "receiver": "water_op",
+      "kind": "COMPLETED",
+      "sent_tick": 111,
+      "payload": {
+        "task_id": "W-02",
+        "epoch": 1
+      },
+      "deliver_tick": 112
+    },
+    {
+      "id": "msg-000188",
+      "sender": "water_op",
+      "receiver": "power_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 111,
+      "payload": {
+        "service": "water",
+        "available": true
+      },
+      "deliver_tick": 112
+    },
+    {
+      "id": "msg-000189",
+      "sender": "water_op",
+      "receiver": "telecom_op",
+      "kind": "SERVICE_STATUS",
+      "sent_tick": 111,
+      "payload": {
+        "service": "water",
+        "available": true
+      },
+      "deliver_tick": 112
+    }
+  ]
+}
