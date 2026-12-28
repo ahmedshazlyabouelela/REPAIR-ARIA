@@ -717,18 +717,18 @@ The implementation focuses on connecting theoretical concepts with executable si
 
 **Project Team:** REPAIR & ARIA Development Team
 
-**Team Leadership:** [Team Leader Name]
+**Team Leadership:** [Ahmed Shazly]
 
 **Team Members:** See `CONTRIBUTORS.md`.
 
-**Academic Institution:** [University Name]
+**Academic Institution:** [Sphinx University in New Assiut]
 
 **Course:** Agent-Based Systems
 
 **Academic Supervision:**
 
-- Prof. Dr. [Supervisor Name]
-- Dr. [Course Instructor Name]
+- Prof. Dr. [Amr Hassanain]
+- Dr. [Ai Agents]
 
 We sincerely thank our academic supervisors, faculty members, and everyone who contributed to the development, evaluation, and discussion of this project.
 
